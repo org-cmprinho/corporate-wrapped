@@ -1,0 +1,1128 @@
+{
+ "1": {
+  "seed": 1,
+  "code": "1",
+  "meetingTitle": "Fwd: Re: Catch-up (moved again)",
+  "timerStart": 2579,
+  "themeOffset": 1,
+  "jobTitle": "Acting Evangelist of AI Output Verification",
+  "tool": "AskBert Enterprise (AI)",
+  "stats": [
+   {
+    "id": "low-hanging-fruit",
+    "topic": "buzzwords",
+    "screen": "deck",
+    "formula": null,
+    "value": 265,
+    "display": "265",
+    "lead": "You heard “low-hanging fruit”",
+    "label": "times",
+    "short": "× “low-hanging fruit”",
+    "quip": "It has been hanging there since Q1.",
+    "citation": null,
+    "badge": "of low-hanging-fruit spotters",
+    "grid": null
+   },
+   {
+    "id": "desk-laps",
+    "topic": "hotdesk",
+    "screen": "deck",
+    "formula": null,
+    "value": 47,
+    "display": "47",
+    "lead": "You walked",
+    "label": "laps of the office looking for a free desk",
+    "short": "laps hunting for a desk",
+    "quip": "The booking tool said plenty were free. The booking tool has never been to the office.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "keep-it-brief",
+    "topic": "buzzwords",
+    "screen": "deck",
+    "formula": null,
+    "value": 122,
+    "display": "122",
+    "lead": "You said “I’ll keep it brief”",
+    "label": "times",
+    "short": "× “I’ll keep it brief”",
+    "quip": "2 times it was brief. Statistically, a miracle.",
+    "citation": null,
+    "badge": "of people who did not keep it brief",
+    "grid": null
+   },
+   {
+    "id": "vlookup-na",
+    "topic": "spreadsheets",
+    "screen": "spreadsheet",
+    "formula": "=VLOOKUP(year, life, 2, FALSE)",
+    "value": 147,
+    "display": "147",
+    "lead": "Your lookups returned",
+    "label": "#N/A errors",
+    "short": "#N/A errors",
+    "quip": "You fixed 15 by typing the number in by hand. We saw nothing.",
+    "citation": null,
+    "badge": "of #N/A collectors",
+    "grid": [
+     [
+      "#REF!",
+      "#DIV/0!",
+      "87,748",
+      "74,854",
+      "75,490"
+     ],
+     [
+      "18,679",
+      "57,615",
+      "46,301",
+      "80,203",
+      "#REF!"
+     ],
+     [
+      "23,221",
+      "51,040",
+      "30,789",
+      "20,891",
+      "60,187"
+     ],
+     [
+      "#REF!",
+      "#DIV/0!",
+      "46,343",
+      "9,917",
+      "7,166"
+     ],
+     [
+      "58,427",
+      "2,354",
+      "29,622",
+      "88,849",
+      "76,493"
+     ],
+     [
+      "23,651",
+      "13,044",
+      "37,262",
+      "33,919",
+      "81,993"
+     ]
+    ]
+   },
+   {
+    "id": "rto-calls",
+    "topic": "rto",
+    "screen": "deck",
+    "formula": null,
+    "value": 88,
+    "display": "88",
+    "lead": "You commuted to the office",
+    "label": "times to sit on video calls with people at home",
+    "short": "commutes to sit on video calls",
+    "quip": "You took the call from the kitchen. The office kitchen.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "ai-prompting",
+    "topic": "ai",
+    "screen": "deck",
+    "formula": null,
+    "value": 428,
+    "display": "428",
+    "lead": "You spent",
+    "label": "minutes prompting an AI to do 5-minute tasks",
+    "short": "minutes prompting for 5-minute tasks",
+    "quip": "In that time you could have done 86 of them by hand.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "expense-minutes",
+    "topic": "expenses",
+    "screen": "deck",
+    "formula": null,
+    "value": 440,
+    "display": "440",
+    "lead": "You spent",
+    "label": "minutes on travel expense reports",
+    "short": "minutes on expense reports",
+    "quip": "That’s 7 hours to get back the price of a train sandwich.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   }
+  ],
+  "wrappedSlides": [
+   {
+    "kind": "top-percent",
+    "statId": "low-hanging-fruit",
+    "percent": 4.1,
+    "display": "4.1%",
+    "lead": "You’re in the top",
+    "label": "of low-hanging-fruit spotters"
+   },
+   {
+    "kind": "on-repeat",
+    "meeting": "Weekly sync",
+    "cancelled": 21,
+    "rescheduled": 23,
+    "quip": "Nobody knows who owns it. Nobody dares to cancel it for good."
+   },
+   {
+    "kind": "work-age",
+    "age": 70,
+    "quip": "You’re not, but your ‘per my last email’ count is."
+   }
+  ],
+  "topPhrases": [
+   {
+    "text": "Let me just ask the AI",
+    "count": 1338
+   },
+   {
+    "text": "Has anyone seen my charger?",
+    "count": 656
+   },
+   {
+    "text": "Sorry, go ahead. No, you go.",
+    "count": 514
+   },
+   {
+    "text": "Have you opened a ticket?",
+    "count": 349
+   },
+   {
+    "text": "Can we put AI on this?",
+    "count": 200
+   }
+  ],
+  "persona": {
+   "name": "The Fridge Archaeologist",
+   "description": "Knows what’s at the back of the fridge, and since when."
+  },
+  "participants": [
+   {
+    "name": "Notetaker (AI)",
+    "initials": "AI",
+    "status": "wrote down that sigh",
+    "photo": null,
+    "bot": true
+   },
+   {
+    "name": "Tomás",
+    "initials": "T",
+    "status": "reconnecting…",
+    "photo": {
+     "id": "7BZDLPTljew",
+     "file": "img/bg-city-view.jpg",
+     "alt": "A city skyline seen from a high-rise window",
+     "photographer": "Gavin",
+     "photographerUrl": "https://unsplash.com/@gavinn_l",
+     "photoUrl": "https://unsplash.com/photos/a-view-of-a-city-from-a-high-rise-building-7BZDLPTljew"
+    },
+    "bot": false
+   },
+   {
+    "name": "Fatima",
+    "initials": "F",
+    "status": "frozen mid-sentence",
+    "photo": {
+     "id": "GWe0dlVD9e0",
+     "file": "img/bg-boardroom.jpg",
+     "alt": "An empty boardroom with an oval table",
+     "photographer": "Benjamin Child",
+     "photographerUrl": "https://unsplash.com/@bchild311",
+     "photoUrl": "https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0"
+    },
+    "bot": false
+   }
+  ],
+  "lobbyPhoto": {
+   "id": "apax4M-4kFI",
+   "file": "img/bg-beach.jpg",
+   "alt": "An empty sandy beach and a turquoise sea",
+   "photographer": "Lopez Robin",
+   "photographerUrl": "https://unsplash.com/@lopezrobin",
+   "photoUrl": "https://unsplash.com/photos/sandy-beach-with-turquoise-ocean-apax4M-4kFI"
+  },
+  "replaceability": {
+   "percent": 54,
+   "quip": "The AI doesn’t know who to actually ask. You do. That’s the job."
+  }
+ },
+ "4242": {
+  "seed": 4242,
+  "code": "39u",
+  "meetingTitle": "Retro of the retro",
+  "timerStart": 7076,
+  "themeOffset": 3,
+  "jobTitle": "Honorary Owner of AI Transformation",
+  "tool": "Intranetopia Next (old)",
+  "stats": [
+   {
+    "id": "coffee-spilled",
+    "topic": "mishaps",
+    "screen": "deck",
+    "formula": null,
+    "value": 533,
+    "display": "533",
+    "lead": "You spilled",
+    "label": "ml of coffee and tea at your desk",
+    "short": "ml of coffee spilled",
+    "quip": "Your notebook absorbed the rest and is now a coaster.",
+    "citation": null,
+    "badge": "of desk-based coffee spillers",
+    "grid": null
+   },
+   {
+    "id": "ai-polite",
+    "topic": "ai",
+    "screen": "deck",
+    "formula": null,
+    "value": 2162,
+    "display": "2,162",
+    "lead": "You said “please” and “thank you” to a chatbot",
+    "label": "times",
+    "short": "pleases and thank-yous to a chatbot",
+    "quip": "Almost one in five polite people say it’s in case of an uprising. Smart.",
+    "citation": null,
+    "badge": "of people who are polite to chatbots",
+    "grid": null
+   },
+   {
+    "id": "thrilled-to-announce",
+    "topic": "linkedin",
+    "screen": "deck",
+    "formula": null,
+    "value": 17,
+    "display": "17",
+    "lead": "You posted “Thrilled to announce”",
+    "label": "times",
+    "short": "× “Thrilled to announce”",
+    "quip": "9 of them were about other people’s news.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "meeting-minutes",
+    "topic": "calls",
+    "screen": "deck",
+    "formula": null,
+    "value": 12768,
+    "display": "12,768",
+    "lead": "You spent",
+    "label": "minutes in meetings",
+    "short": "minutes in meetings",
+    "quip": "That’s 9 full days, and the action item was ‘schedule a follow-up’.",
+    "citation": null,
+    "badge": "of meeting attendees on Earth",
+    "grid": null
+   },
+   {
+    "id": "see-screen",
+    "topic": "calls",
+    "screen": "deck",
+    "formula": null,
+    "value": 158,
+    "display": "158",
+    "lead": "You asked “Can you see my screen?”",
+    "label": "times",
+    "short": "× “Can you see my screen?”",
+    "quip": "They could. Including the other tab.",
+    "citation": null,
+    "badge": "of “Can you see my screen?” askers",
+    "grid": null
+   },
+   {
+    "id": "tool-wait",
+    "topic": "tools",
+    "screen": "deck",
+    "formula": null,
+    "value": 3963,
+    "display": "3,963",
+    "lead": "You waited",
+    "label": "minutes for Intranetopia Next (old) to load",
+    "short": "minutes waiting for Intranetopia Next (old)",
+    "quip": "Intranetopia Next (old) thanks you for your patience. It has none.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "on-time",
+    "topic": "punctuality",
+    "screen": "deck",
+    "formula": null,
+    "value": 92.3,
+    "display": "92.3%",
+    "lead": "You were on time for",
+    "label": "of your meetings",
+    "short": "of meetings on time",
+    "quip": "The other 7.7% you were ‘just grabbing a coffee’.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   }
+  ],
+  "wrappedSlides": [
+   {
+    "kind": "top-percent",
+    "statId": "meeting-minutes",
+    "percent": 2.9,
+    "display": "2.9%",
+    "lead": "You’re in the top",
+    "label": "of meeting attendees on Earth"
+   },
+   {
+    "kind": "on-repeat",
+    "meeting": "Pipeline review",
+    "cancelled": 33,
+    "rescheduled": 37,
+    "quip": "Nobody knows who owns it. Nobody dares to cancel it for good."
+   },
+   {
+    "kind": "top-genres",
+    "genres": [
+     "Hybrid limbo",
+     "Expense-report blues",
+     "Calendar Tetris"
+    ]
+   }
+  ],
+  "topPhrases": [
+   {
+    "text": "Has anyone seen my charger?",
+    "count": 703
+   },
+   {
+    "text": "Have you opened a ticket?",
+    "count": 587
+   },
+   {
+    "text": "I’ll send the deck after",
+    "count": 426
+   },
+   {
+    "text": "Sorry, you were on mute",
+    "count": 342
+   },
+   {
+    "text": "Is this AI-generated?",
+    "count": 225
+   }
+  ],
+  "persona": {
+   "name": "The Adapter Hoarder",
+   "description": "Three USB-C adapters in your bag. None of them the right one."
+  },
+  "participants": [
+   {
+    "name": "Notetaker (AI)",
+    "initials": "AI",
+    "status": "counted “synergy” 14 times",
+    "photo": null,
+    "bot": true
+   },
+   {
+    "name": "Olu",
+    "initials": "O",
+    "status": "unmuted, unaware",
+    "photo": {
+     "id": "vZ1JAXUO3-0",
+     "file": "img/bg-mountain-lake.jpg",
+     "alt": "A calm mountain lake reflecting snowy peaks",
+     "photographer": "Roberto Nickson",
+     "photographerUrl": "https://unsplash.com/@rpnickson",
+     "photoUrl": "https://unsplash.com/photos/calm-mountain-lake-reflecting-snowy-peaks-vZ1JAXUO3-0"
+    },
+    "bot": false
+   },
+   {
+    "name": "Fatima",
+    "initials": "F",
+    "status": "watering plants off-camera",
+    "photo": {
+     "id": "BlIhVfXbi9s",
+     "file": "img/bg-desk-plant.jpg",
+     "alt": "A desk lamp beside a green plant",
+     "photographer": "Samantha Gades",
+     "photographerUrl": "https://unsplash.com/@srosinger3997",
+     "photoUrl": "https://unsplash.com/photos/white-desk-lamp-beside-green-plant-BlIhVfXbi9s"
+    },
+    "bot": false
+   }
+  ],
+  "lobbyPhoto": {
+   "id": "3wylDrjxH-E",
+   "file": "img/bg-living-room.jpg",
+   "alt": "A bright living room full of plants",
+   "photographer": "Patrick Perkins",
+   "photographerUrl": "https://unsplash.com/@patrickperkins",
+   "photoUrl": "https://unsplash.com/photos/gray-fabric-loveseat-near-brown-wooden-table-3wylDrjxH-E"
+  },
+  "replaceability": {
+   "percent": 18,
+   "quip": "The AI can’t find a USB-C adapter either."
+  }
+ },
+ "123456789": {
+  "seed": 123456789,
+  "code": "21i3v9",
+  "meetingTitle": "Retro of the retro",
+  "timerStart": 7346,
+  "themeOffset": 3,
+  "jobTitle": "Regional Ambassador of Prompt Operations",
+  "tool": "LeaveMate Pro",
+  "stats": [
+   {
+    "id": "sorry-late-reply",
+    "topic": "email",
+    "screen": "deck",
+    "formula": null,
+    "value": 433,
+    "display": "433",
+    "lead": "You wrote “Sorry for the late reply”",
+    "label": "times",
+    "short": "× “Sorry for the late reply”",
+    "quip": "Average delay: 11 minutes.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "ai-polite",
+    "topic": "ai",
+    "screen": "deck",
+    "formula": null,
+    "value": 825,
+    "display": "825",
+    "lead": "You said “please” and “thank you” to a chatbot",
+    "label": "times",
+    "short": "pleases and thank-yous to a chatbot",
+    "quip": "Almost one in five polite people say it’s in case of an uprising. Smart.",
+    "citation": null,
+    "badge": "of people who are polite to chatbots",
+    "grid": null
+   },
+   {
+    "id": "typing-vanished",
+    "topic": "chat",
+    "screen": "deck",
+    "formula": null,
+    "value": 36,
+    "display": "36",
+    "lead": "The “is typing…” bubble appeared and vanished",
+    "label": "times",
+    "short": "vanished “is typing…” bubbles",
+    "quip": "10 times the message finally arrived. It said ‘ok’.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "printer-jams",
+    "topic": "printing",
+    "screen": "deck",
+    "formula": null,
+    "value": 22,
+    "display": "22",
+    "lead": "The printer jammed on you",
+    "label": "times",
+    "short": "printer jams",
+    "quip": "Is the printer working for anyone? No. No, it is not.",
+    "citation": null,
+    "badge": "of printer victims",
+    "grid": null
+   },
+   {
+    "id": "on-time",
+    "topic": "punctuality",
+    "screen": "deck",
+    "formula": null,
+    "value": 88.9,
+    "display": "88.9%",
+    "lead": "You were on time for",
+    "label": "of your meetings",
+    "short": "of meetings on time",
+    "quip": "The other 11.1%, the previous meeting ran over. It always does.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "training-slides",
+    "topic": "training",
+    "screen": "deck",
+    "formula": null,
+    "value": 857,
+    "display": "857",
+    "lead": "You clicked “Next” through",
+    "label": "slides of mandatory training",
+    "short": "mandatory training slides",
+    "quip": "Your score: 100%. Your recall: the colour of the Next button.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "mute-minutes",
+    "topic": "calls",
+    "screen": "deck",
+    "formula": null,
+    "value": 179,
+    "display": "179",
+    "lead": "You talked for",
+    "label": "minutes while accidentally on mute",
+    "short": "minutes talking on mute",
+    "quip": "Your best points of the year, heard only by a houseplant.",
+    "citation": null,
+    "badge": "of people talking on mute",
+    "grid": null
+   }
+  ],
+  "wrappedSlides": [
+   {
+    "kind": "meeting-aura",
+    "colours": [
+     {
+      "name": "Waiting-Room Teal",
+      "hex": "#2BB3A6",
+      "meaning": "you spent a lot of the year waiting to be let in"
+     },
+     {
+      "name": "Sticky-Note Pink",
+      "hex": "#FF9DC4",
+      "meaning": "your monitor is 40% sticky notes"
+     }
+    ]
+   },
+   {
+    "kind": "on-repeat",
+    "meeting": "Stand-up (sit-down edition)",
+    "cancelled": 8,
+    "rescheduled": 9,
+    "quip": "8 cancellations, 9 reschedules. It’s the longest-running show in the company."
+   },
+   {
+    "kind": "work-age",
+    "age": 44,
+    "quip": "Your knees made a noise getting up after the 4 p.m. meeting."
+   }
+  ],
+  "topPhrases": [
+   {
+    "text": "Does anyone have a USB-C adapter?",
+    "count": 727
+   },
+   {
+    "text": "Whose mug is this?",
+    "count": 425
+   },
+   {
+    "text": "Can we put AI on this?",
+    "count": 270
+   },
+   {
+    "text": "Is that an old hand?",
+    "count": 123
+   },
+   {
+    "text": "Who has the room after us?",
+    "count": 60
+   }
+  ],
+  "persona": {
+   "name": "The Deck Architect",
+   "description": "You think in slides. Your shopping list has a title slide."
+  },
+  "participants": [
+   {
+    "name": "Notetaker (AI)",
+    "initials": "AI",
+    "status": "wrote down that sigh",
+    "photo": null,
+    "bot": true
+   },
+   {
+    "name": "Ines",
+    "initials": "I",
+    "status": "sharing the wrong screen",
+    "photo": {
+     "id": "7BZDLPTljew",
+     "file": "img/bg-city-view.jpg",
+     "alt": "A city skyline seen from a high-rise window",
+     "photographer": "Gavin",
+     "photographerUrl": "https://unsplash.com/@gavinn_l",
+     "photoUrl": "https://unsplash.com/photos/a-view-of-a-city-from-a-high-rise-building-7BZDLPTljew"
+    },
+    "bot": false
+   },
+   {
+    "name": "Olu",
+    "initials": "O",
+    "status": "back in 5 (an hour ago)",
+    "photo": {
+     "id": "vZ1JAXUO3-0",
+     "file": "img/bg-mountain-lake.jpg",
+     "alt": "A calm mountain lake reflecting snowy peaks",
+     "photographer": "Roberto Nickson",
+     "photographerUrl": "https://unsplash.com/@rpnickson",
+     "photoUrl": "https://unsplash.com/photos/calm-mountain-lake-reflecting-snowy-peaks-vZ1JAXUO3-0"
+    },
+    "bot": false
+   }
+  ],
+  "lobbyPhoto": {
+   "id": "apax4M-4kFI",
+   "file": "img/bg-beach.jpg",
+   "alt": "An empty sandy beach and a turquoise sea",
+   "photographer": "Lopez Robin",
+   "photographerUrl": "https://unsplash.com/@lopezrobin",
+   "photoUrl": "https://unsplash.com/photos/sandy-beach-with-turquoise-ocean-apax4M-4kFI"
+  },
+  "replaceability": {
+   "percent": 56,
+   "quip": "Nobody asks the chatbot about its weekend. They ask you."
+  }
+ },
+ "2654435761": {
+  "seed": 2654435761,
+  "code": "17wdrqp",
+  "meetingTitle": "Alignment on the alignment",
+  "timerStart": 5044,
+  "themeOffset": 3,
+  "jobTitle": "Honorary Lead of Follow-Up Excellence",
+  "tool": "LeaveMate Pro",
+  "stats": [
+   {
+    "id": "hear-me",
+    "topic": "calls",
+    "screen": "deck",
+    "formula": null,
+    "value": 584,
+    "display": "584",
+    "lead": "You asked “Can you hear me?”",
+    "label": "times",
+    "short": "× “Can you hear me?”",
+    "quip": "149 times the answer was silence, which is also an answer.",
+    "citation": null,
+    "badge": "of “Can you hear me?” askers worldwide",
+    "grid": null
+   },
+   {
+    "id": "unread-emails",
+    "topic": "inbox",
+    "screen": "deck",
+    "formula": null,
+    "value": 408,
+    "display": "408",
+    "lead": "You ended the year with",
+    "label": "unread emails",
+    "short": "unread emails on 31 December",
+    "quip": "Inbox zero happened once, on 2 January, for 40 minutes.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "meeting-minutes",
+    "topic": "calls",
+    "screen": "deck",
+    "formula": null,
+    "value": 17847,
+    "display": "17,847",
+    "lead": "You spent",
+    "label": "minutes in meetings",
+    "short": "minutes in meetings",
+    "quip": "That’s 297 hours. The agenda covered about twelve.",
+    "citation": null,
+    "badge": "of meeting attendees on Earth",
+    "grid": null
+   },
+   {
+    "id": "sorry-late-reply",
+    "topic": "email",
+    "screen": "deck",
+    "formula": null,
+    "value": 220,
+    "display": "220",
+    "lead": "You wrote “Sorry for the late reply”",
+    "label": "times",
+    "short": "× “Sorry for the late reply”",
+    "quip": "Average delay: 11 minutes.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "status-green",
+    "topic": "chat",
+    "screen": "deck",
+    "formula": null,
+    "value": 89,
+    "display": "89.0%",
+    "lead": "Your status dot was green for",
+    "label": "of the working day",
+    "short": "of the day with a green dot",
+    "quip": "The other 11.0% you made coffee and felt guilty.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "ai-prompting",
+    "topic": "ai",
+    "screen": "deck",
+    "formula": null,
+    "value": 977,
+    "display": "977",
+    "lead": "You spent",
+    "label": "minutes prompting an AI to do 5-minute tasks",
+    "short": "minutes prompting for 5-minute tasks",
+    "quip": "People using AI felt 20% faster. One study clocked them 19% slower. You felt great.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "ai-wrong",
+    "topic": "ai",
+    "screen": "deck",
+    "formula": null,
+    "value": 394,
+    "display": "394",
+    "lead": "You told an AI “no, that’s wrong”",
+    "label": "times",
+    "short": "× “no, that’s wrong”",
+    "quip": "32 times it was right and you were wrong. It apologised anyway.",
+    "citation": null,
+    "badge": "of people arguing with chatbots",
+    "grid": null
+   }
+  ],
+  "wrappedSlides": [
+   {
+    "kind": "top-percent",
+    "statId": "ai-wrong",
+    "percent": 0.9,
+    "display": "0.9%",
+    "lead": "You’re in the top",
+    "label": "of people arguing with chatbots"
+   },
+   {
+    "kind": "meeting-aura",
+    "colours": [
+     {
+      "name": "Highlighter Yellow",
+      "hex": "#F4EF3E",
+      "meaning": "everything was a priority, so nothing was"
+     },
+     {
+      "name": "Spreadsheet Green",
+      "hex": "#22B566",
+      "meaning": "you think in cells"
+     }
+    ]
+   },
+   {
+    "kind": "on-repeat",
+    "meeting": "Alignment on the alignment",
+    "cancelled": 37,
+    "rescheduled": 41,
+    "quip": "Nobody knows who owns it. Nobody dares to cancel it for good."
+   }
+  ],
+  "topPhrases": [
+   {
+    "text": "I’ll send the deck after",
+    "count": 1291
+   },
+   {
+    "text": "Let’s take this offline",
+    "count": 715
+   },
+   {
+    "text": "Let me just ask the AI",
+    "count": 352
+   },
+   {
+    "text": "Does anyone have a USB-C adapter?",
+    "count": 180
+   },
+   {
+    "text": "Have you opened a ticket?",
+    "count": 136
+   }
+  ],
+  "persona": {
+   "name": "The Prompt Whisperer",
+   "description": "You can get anything out of an AI. Except a straight answer."
+  },
+  "participants": [
+   {
+    "name": "Notetaker (AI)",
+    "initials": "AI",
+    "status": "detected 0 decisions",
+    "photo": null,
+    "bot": true
+   },
+   {
+    "name": "Aisha",
+    "initials": "A",
+    "status": "has a hard stop",
+    "photo": {
+     "id": "apax4M-4kFI",
+     "file": "img/bg-beach.jpg",
+     "alt": "An empty sandy beach and a turquoise sea",
+     "photographer": "Lopez Robin",
+     "photographerUrl": "https://unsplash.com/@lopezrobin",
+     "photoUrl": "https://unsplash.com/photos/sandy-beach-with-turquoise-ocean-apax4M-4kFI"
+    },
+    "bot": false
+   },
+   {
+    "name": "Raj",
+    "initials": "R",
+    "status": "double-booked, half here",
+    "photo": {
+     "id": "3wylDrjxH-E",
+     "file": "img/bg-living-room.jpg",
+     "alt": "A bright living room full of plants",
+     "photographer": "Patrick Perkins",
+     "photographerUrl": "https://unsplash.com/@patrickperkins",
+     "photoUrl": "https://unsplash.com/photos/gray-fabric-loveseat-near-brown-wooden-table-3wylDrjxH-E"
+    },
+    "bot": false
+   }
+  ],
+  "lobbyPhoto": {
+   "id": "G-4wX5tZNuE",
+   "file": "img/bg-bookshelf.jpg",
+   "alt": "A full bookshelf",
+   "photographer": "Vladimir Mokry",
+   "photographerUrl": "https://unsplash.com/@vmokry",
+   "photoUrl": "https://unsplash.com/photos/books-on-shelf-G-4wX5tZNuE"
+  },
+  "replaceability": {
+   "percent": 15,
+   "quip": "The AI has never fixed the printer with a stern look. You have."
+  }
+ },
+ "4294967295": {
+  "seed": 4294967295,
+  "code": "1z141z3",
+  "meetingTitle": "Quick sync (90 min)",
+  "timerStart": 4343,
+  "themeOffset": 4,
+  "jobTitle": "Global Owner of Prompt Operations",
+  "tool": "AskBert Enterprise (AI)",
+  "stats": [
+   {
+    "id": "password-resets",
+    "topic": "tools",
+    "screen": "deck",
+    "formula": null,
+    "value": 3,
+    "display": "3",
+    "lead": "You reset your AskBert Enterprise (AI) password",
+    "label": "times",
+    "short": "AskBert Enterprise (AI) password resets",
+    "quip": "Each reset came with a 30-minute lockout and a deep breath.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "scroll-pages",
+    "topic": "scrolling",
+    "screen": "deck",
+    "formula": null,
+    "value": 92062,
+    "display": "92,062",
+    "lead": "You scrolled through",
+    "label": "pages of emails, decks and spreadsheets",
+    "short": "pages scrolled",
+    "quip": "On A4 that’s 27.3 km, or 1.3 times the length of Manhattan. Mostly email signatures.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "ai-pilots",
+    "topic": "ai",
+    "screen": "deck",
+    "formula": null,
+    "value": 2,
+    "display": "2",
+    "lead": "Your team launched",
+    "label": "AI pilot projects",
+    "short": "AI pilot projects",
+    "quip": "Each one ended with a deck called ‘Learnings’.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "meeting-padding",
+    "topic": "calendar",
+    "screen": "deck",
+    "formula": null,
+    "value": 52,
+    "display": "52",
+    "lead": "You booked 30-minute meetings for 10 minutes of content",
+    "label": "times",
+    "short": "padded meetings",
+    "quip": "The other 20 minutes went on finding the content.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "adapter-ask",
+    "topic": "mishaps",
+    "screen": "deck",
+    "formula": null,
+    "value": 17,
+    "display": "17",
+    "lead": "You asked around for a USB-C to HDMI adapter",
+    "label": "times",
+    "short": "adapter hunts",
+    "quip": "6 times it was in the meeting-room drawer. Nobody checks the drawer.",
+    "citation": null,
+    "badge": "of USB-C adapter seekers",
+    "grid": null
+   },
+   {
+    "id": "typing-vanished",
+    "topic": "chat",
+    "screen": "deck",
+    "formula": null,
+    "value": 422,
+    "display": "422",
+    "lead": "The “is typing…” bubble appeared and vanished",
+    "label": "times",
+    "short": "vanished “is typing…” bubbles",
+    "quip": "122 times the message finally arrived. It said ‘ok’.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "finds-you-well",
+    "topic": "email",
+    "screen": "deck",
+    "formula": null,
+    "value": 89,
+    "display": "89",
+    "lead": "You wrote “I hope this email finds you well”",
+    "label": "times",
+    "short": "× “I hope this email finds you well”",
+    "quip": "It found 63 people well. The rest it just found.",
+    "citation": null,
+    "badge": "of people hoping emails find others well",
+    "grid": null
+   }
+  ],
+  "wrappedSlides": [
+   {
+    "kind": "top-genres",
+    "genres": [
+     "Expense-report blues",
+     "Prompt engineering (amateur)",
+     "Spreadsheet noir"
+    ]
+   },
+   {
+    "kind": "top-collaborator",
+    "name": "Chris",
+    "text": "Chris got 700 of your messages. 203 started with “quick question”."
+   },
+   {
+    "kind": "work-age",
+    "age": 47,
+    "quip": "You’re not, but your ‘per my last email’ count is."
+   }
+  ],
+  "topPhrases": [
+   {
+    "text": "I’ll send the deck after",
+    "count": 711
+   },
+   {
+    "text": "Whose mug is this?",
+    "count": 347
+   },
+   {
+    "text": "Can you put that in the chat?",
+    "count": 265
+   },
+   {
+    "text": "Let’s ask the chatbot, then check it",
+    "count": 132
+   },
+   {
+    "text": "Is the printer working for anyone?",
+    "count": 77
+   }
+  ],
+  "persona": {
+   "name": "The Out-of-Office Poet",
+   "description": "Limited access to email. Unlimited access to a sun lounger."
+  },
+  "participants": [
+   {
+    "name": "Notetaker (AI)",
+    "initials": "AI",
+    "status": "assigning you action items",
+    "photo": null,
+    "bot": true
+   },
+   {
+    "name": "Chris",
+    "initials": "C",
+    "status": "reconnecting…",
+    "photo": {
+     "id": "vZ1JAXUO3-0",
+     "file": "img/bg-mountain-lake.jpg",
+     "alt": "A calm mountain lake reflecting snowy peaks",
+     "photographer": "Roberto Nickson",
+     "photographerUrl": "https://unsplash.com/@rpnickson",
+     "photoUrl": "https://unsplash.com/photos/calm-mountain-lake-reflecting-snowy-peaks-vZ1JAXUO3-0"
+    },
+    "bot": false
+   },
+   {
+    "name": "Sam",
+    "initials": "S",
+    "status": "back in 5 (an hour ago)",
+    "photo": {
+     "id": "IisDPFNUS4k",
+     "file": "img/bg-home-office.jpg",
+     "alt": "A laptop on a wooden desk in a home office",
+     "photographer": "Minh Pham",
+     "photographerUrl": "https://unsplash.com/@minhphamdesign",
+     "photoUrl": "https://unsplash.com/photos/macbook-pro-on-brown-wooden-table-IisDPFNUS4k"
+    },
+    "bot": false
+   }
+  ],
+  "lobbyPhoto": {
+   "id": "GWe0dlVD9e0",
+   "file": "img/bg-boardroom.jpg",
+   "alt": "An empty boardroom with an oval table",
+   "photographer": "Benjamin Child",
+   "photographerUrl": "https://unsplash.com/@bchild311",
+   "photoUrl": "https://unsplash.com/photos/oval-brown-wooden-conference-table-and-chairs-inside-conference-room-GWe0dlVD9e0"
+  },
+  "replaceability": {
+   "percent": 46,
+   "quip": "It can summarise the meeting. You made it bearable."
+  }
+ }
+}

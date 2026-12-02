@@ -1,0 +1,9 @@
+{
+  "name": "corporate-wrapped",
+  "private": true,
+  "type": "module",
+  "description": "Corporate Wrapped 2026: a randomly generated year-in-review for office workers.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pre-meeting survey · Corporate Wrapped 2026</title>
+  <meta name="description" content="Answer five questions and get a Corporate Wrapped 2026 tailored to your job. Every number is still made up.">
+  <meta name="theme-color" content="#2A2C31">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Corporate Wrapped 2026: mandatory pre-meeting survey">
+  <meta property="og:description" content="Five questions, then a year-in-review tailored to your job. Every number is still made up.">
+  <meta property="og:url" content="https://corporate-wrapped.by-benny.de/custom/">
+  <meta property="og:image" content="https://corporate-wrapped.by-benny.de/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../js/survey.js"></script>
+</head>
+<body>
+  <main class="survey-page">
+    <form class="survey" id="survey">
+      <header class="survey-head">
+        <h1 class="survey-title">Mandatory pre-meeting survey</h1>
+        <p class="survey-intro">Takes 2 minutes. Took everyone else 9. Your answers decide which jokes you get and how big your numbers are.</p>
+      </header>
+
+      <fieldset class="question">
+        <legend>Where did you mostly work in 2026?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="workplace" value="office" required><span>In the office</span></label>
+          <label class="choice"><input type="radio" name="workplace" value="hybrid"><span>Hybrid</span></label>
+          <label class="choice"><input type="radio" name="workplace" value="remote"><span>Remote</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>How full was your calendar?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="meetings" value="few" required><span>A few meetings a week</span></label>
+          <label class="choice"><input type="radio" name="meetings" value="lots"><span>A lot of meetings</span></label>
+          <label class="choice"><input type="radio" name="meetings" value="wall"><span>Wall-to-wall, back-to-back</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>Do you manage people?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="manager" value="yes" required><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="manager" value="no"><span>No</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>How much did you use AI at work?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="ai" value="never" required><span>Never</span></label>
+          <label class="choice"><input type="radio" name="ai" value="some"><span>Sometimes</span></label>
+          <label class="choice"><input type="radio" name="ai" value="heavy"><span>All day, every day</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>Which of these were part of your job?</legend>
+        <p class="question-hint">Tick all that apply.</p>
+        <div class="choices">
+          <label class="choice choice-check"><input type="checkbox" name="job" value="spreadsheets"><span>Spreadsheets</span></label>
+          <label class="choice choice-check"><input type="checkbox" name="job" value="slides"><span>Slide decks</span></label>
+          <label class="choice choice-check"><input type="checkbox" name="job" value="tool"><span>A slow internal tool</span></label>
+          <label class="choice choice-check"><input type="checkbox" name="job" value="travel"><span>Business travel and expense reports</span></label>
+          <label class="choice choice-check"><input type="checkbox" name="job" value="printing"><span>The office printer</span></label>
+          <label class="choice choice-check"><input type="checkbox" name="job" value="coffee"><span>Coffee or tea at my desk</span></label>
+        </div>
+      </fieldset>
+
+      <footer class="survey-foot">
+        <button class="btn btn-primary" type="submit">Submit and join the call</button>
+        <p class="fineprint">Anonymous, for real: your answers never leave your browser. They only shape your made-up numbers and travel in your share link.</p>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>
