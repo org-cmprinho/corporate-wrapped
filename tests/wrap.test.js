@@ -160,3 +160,15 @@ test('selectStats respects the per-topic cap even with a tiny pool', () => {
     assert.equal(new Set(topics).size, topics.length);
   }
 });
+
+test('summary-card lines read as plain English at every edge value', () => {
+  const rng = stream(2, 'summary-test');
+  for (const stat of content.stats) {
+    for (const n of stat.format === 'percent' ? [stat.min, stat.max] : [stat.min, stat.max]) {
+      const out = renderStatWith(stat, { n, x: 1, quipIndex: 0, tool: 'TicketBurrow 2', rng }, content);
+      const line = `${out.display} ${out.short}`;
+      assert.doesNotMatch(line, /×/, `${stat.id}: "${line}" uses × as a word`);
+      assert.doesNotMatch(line, /(^|[^\d.,])1 (times|posts|emails|requests|managers|tickets)\b/, `${stat.id}: "${line}"`);
+    }
+  }
+});

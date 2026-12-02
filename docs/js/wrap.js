@@ -155,7 +155,7 @@ export function renderStatWith(stat, { n, x = null, quipIndex = 0, tool, rng, gr
     display: isPercent ? `${fmt1(n)}%` : fmt(n),
     lead: smartQuotes(fill(stat.lead, vars)),
     label: smartQuotes(fill(label, vars)),
-    short: smartQuotes(fill(stat.short, vars)),
+    short: smartQuotes(fill(Array.isArray(stat.short) ? plural(n, stat.short[0], stat.short[1]) : stat.short, vars)),
     quip: smartQuotes(typeof quip === 'function' ? quip(n, ctx) : fill(quip, vars)),
     citation: stat.citation ?? null,
     badge: stat.badge ? smartQuotes(fill(stat.badge, vars)) : null,
