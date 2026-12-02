@@ -2,7 +2,7 @@
 
 A year-in-review for office workers, made entirely of random numbers. You join a video call that never ends, and somebody screen-shares a deck about your year: minutes in meetings, minutes talking on mute, how often you asked "Can you hear me?", how many sources your AI made up.
 
-Live at **https://corporate-wrapped.by-benny.de** (once deployed, see below).
+Live at **https://wrapped.by-benny.de** (once deployed, see below).
 
 - Plain HTML, CSS and JavaScript modules. No framework, no build step, no dependencies.
 - Every wrap comes from one random seed, written into the URL (`#w=…`), so a shared link replays the same wrap.
@@ -227,9 +227,9 @@ The site is published from the `docs/` folder at the custom domain in [`docs/CNA
 
 1. **Create the repo and push.** Create a public GitHub repository (Pages on private repos needs GitHub Pro or higher) and push `main`.
 2. **Turn on Pages.** In the repo, go to **Settings → Pages → Build and deployment**. Choose Source **Deploy from a branch**, branch `main`, folder `/docs`.
-3. **Verify the domain.** In your GitHub profile, go to **Settings → Pages → Add a domain**, enter `by-benny.de`, and add the TXT record GitHub shows at your DNS provider.
-4. **Set the custom domain.** In the repo's **Settings → Pages**, the custom domain should read `corporate-wrapped.by-benny.de` (picked up from `docs/CNAME`). If it doesn't, enter it.
-5. **Add DNS.** At the DNS provider for `by-benny.de`, add a `CNAME` record from `corporate-wrapped` to `<your-github-username>.github.io`.
+3. **Verify the domain.** In the `org-cmprinho` organization settings, go to **Pages → Add a domain**, enter `by-benny.de`, and add the TXT record GitHub shows at your DNS provider.
+4. **Set the custom domain.** In the repo's **Settings → Pages**, the custom domain should read `wrapped.by-benny.de` (picked up from `docs/CNAME`). If it doesn't, enter it.
+5. **Add DNS.** At the DNS provider for `by-benny.de`, add a `CNAME` record from `wrapped` to `org-cmprinho.github.io` (the repo lives in the org, so it’s the org’s address).
 6. **Turn on HTTPS.** Once the DNS check passes, tick **Enforce HTTPS**. The option can take up to 24 hours to appear.
 
 Before sharing widely, open the link from a work laptop. Some corporate web filters block new or uncategorised domains.
