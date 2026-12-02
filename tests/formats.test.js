@@ -35,7 +35,8 @@ test('every wrap has three distinct Wrapped-style slides with valid content', ()
       if (slide.kind === 'top-percent') {
         assert.ok(statIds(wrap).has(slide.statId), 'badge must refer to a stat in this wrap');
         assert.ok(slide.percent >= 0.1 && slide.percent <= 4.9);
-        assert.match(slide.display, /^\d\.\d%$/);
+        // "2%", not "2.0%"; "0.4%" keeps its decimal.
+        assert.match(slide.display, /^\d(\.[1-9])?%$/);
       }
       if (slide.kind === 'top-genres') assert.equal(new Set(slide.genres).size, 3);
       if (slide.kind === 'work-age') assert.ok(slide.age >= 44 && slide.age <= 71);

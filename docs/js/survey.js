@@ -6,8 +6,51 @@ import { encodeProfile, decodeProfile } from './profile.js';
 import { newSeed, toCode } from './rng.js';
 import { rememberOwn } from './session.js';
 import { linkHash, readLink } from './link.js';
+import { CONTENT_VERSION } from './content/index.js';
 
 const form = document.getElementById('survey');
+const homeQuestion = document.getElementById('q-home');
+const MISSING = 'Mandatory, unfortunately.';
+
+// "Who else attends your calls from home?" only applies to hybrid and remote work.
+function updateHomeQuestion() {
+  const workplace = new FormData(form).get('workplace');
+  const show = workplace === 'hybrid' || workplace === 'remote';
+  homeQuestion.hidden = !show;
+  homeQuestion.querySelectorAll('input').forEach((input) => {
+    input.disabled = !show;
+  });
+  if (!show) clearMissing(homeQuestion);
+}
+
+function clearMissing(fieldset) {
+  fieldset.classList.remove('is-missing');
+  fieldset.querySelector('.question-error').textContent = '';
+  fieldset.querySelectorAll('input').forEach((input) => input.removeAttribute('aria-invalid'));
+}
+
+// Marks every unanswered question inline and moves to the first one.
+function validate() {
+  const missing = [...form.querySelectorAll('fieldset[data-required]')].filter(
+    (fieldset) => !fieldset.hidden && !fieldset.querySelector('input:checked'),
+  );
+  for (const fieldset of missing) {
+    fieldset.classList.add('is-missing');
+    fieldset.querySelector('.question-error').textContent = MISSING;
+    fieldset.querySelectorAll('input').forEach((input) => input.setAttribute('aria-invalid', 'true'));
+  }
+  if (missing.length) {
+    missing[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    missing[0].querySelector('input')?.focus({ preventScroll: true });
+  }
+  return missing.length === 0;
+}
+
+form.addEventListener('change', (event) => {
+  const fieldset = event.target.closest('fieldset');
+  if (fieldset?.matches('[data-required]')) clearMissing(fieldset);
+  if (event.target.name === 'workplace') updateHomeQuestion();
+});
 
 // Coming back from your own tailored wrap (`custom/#p=…`): fill in your previous answers.
 const previous = decodeProfile(readLink(location.hash, location.search).profile);
@@ -21,19 +64,30 @@ if (previous) {
   tick('manager', previous.manager ? 'yes' : 'no');
   tick('ai', previous.ai);
   previous.job.forEach((item) => tick('job', item));
+  for (const name of ['inbox', 'home', 'team', 'tenure']) if (previous[name]) tick(name, previous[name]);
 }
+updateHomeQuestion();
+// Going Back to the survey restores the answers after this script ran: re-check what to show.
+window.addEventListener('pageshow', updateHomeQuestion);
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  updateHomeQuestion(); // in case the visible state and the answers ever disagree
+  if (!validate()) return;
   const data = new FormData(form);
+  const asksAboutHome = data.get('workplace') === 'hybrid' || data.get('workplace') === 'remote';
   const answers = {
     workplace: data.get('workplace'),
     meetings: data.get('meetings'),
     manager: data.get('manager') === 'yes',
     ai: data.get('ai'),
     job: data.getAll('job'),
+    inbox: data.get('inbox'),
+    home: asksAboutHome ? data.get('home') : null,
+    team: data.get('team'),
+    tenure: data.get('tenure'),
   };
   const code = toCode(newSeed());
   rememberOwn(code);
-  location.assign(new URL(`../${linkHash(code, encodeProfile(answers))}`, location.href));
+  location.assign(new URL(`../${linkHash(code, encodeProfile(answers), { version: CONTENT_VERSION })}`, location.href));
 });

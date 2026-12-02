@@ -2,6 +2,7 @@
  "1": {
   "seed": 1,
   "code": "1",
+  "version": 2,
   "meetingTitle": "Fwd: Re: Catch-up (moved again)",
   "timerStart": 2579,
   "themeOffset": 1,
@@ -21,6 +22,21 @@
     "quip": "It has been hanging there since Q1.",
     "citation": null,
     "badge": "of low-hanging-fruit spotters",
+    "grid": null
+   },
+   {
+    "id": "odd-hours-calls",
+    "topic": "timezones",
+    "screen": "deck",
+    "formula": null,
+    "value": 107,
+    "display": "107",
+    "lead": "You joined",
+    "label": "calls before breakfast or after dinner",
+    "short": "calls at odd hours",
+    "quip": "Your camera has seen you in pyjamas. It will never tell.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -140,22 +156,12 @@
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "expense-minutes",
-    "topic": "expenses",
-    "screen": "deck",
-    "formula": null,
-    "value": 440,
-    "display": "440",
-    "lead": "You spent",
-    "label": "minutes on travel expense reports",
-    "short": "minutes on expense reports",
-    "quip": "That’s 7 hours to get back the price of a train sandwich.",
-    "citation": null,
-    "badge": null,
-    "grid": null
    }
+  ],
+  "summaryStatIds": [
+   "low-hanging-fruit",
+   "odd-hours-calls",
+   "keep-it-brief"
   ],
   "wrappedSlides": [
    {
@@ -252,12 +258,14 @@
   },
   "replaceability": {
    "percent": 54,
+   "cantDo": 46,
    "quip": "The AI doesn’t know who to actually ask. You do. That’s the job."
   }
  },
  "4242": {
   "seed": 4242,
   "code": "39u",
+  "version": 2,
   "meetingTitle": "Retro of the retro",
   "timerStart": 7076,
   "themeOffset": 3,
@@ -292,6 +300,21 @@
     "quip": "Almost one in five polite people say it’s in case of an uprising. Smart.",
     "citation": null,
     "badge": "of people who are polite to chatbots",
+    "grid": null
+   },
+   {
+    "id": "doorbell",
+    "topic": "home",
+    "screen": "deck",
+    "formula": null,
+    "value": 23,
+    "display": "23",
+    "lead": "The doorbell rang during",
+    "label": "calls",
+    "short": "doorbell interruptions",
+    "quip": "Always while you were presenting.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -353,22 +376,12 @@
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "on-time",
-    "topic": "punctuality",
-    "screen": "deck",
-    "formula": null,
-    "value": 92.3,
-    "display": "92.3%",
-    "lead": "You were on time for",
-    "label": "of your meetings",
-    "short": "of meetings on time",
-    "quip": "The other 7.7% you were ‘just grabbing a coffee’.",
-    "citation": null,
-    "badge": null,
-    "grid": null
    }
+  ],
+  "summaryStatIds": [
+   "ai-polite",
+   "thrilled-to-announce",
+   "see-screen"
   ],
   "wrappedSlides": [
    {
@@ -468,18 +481,35 @@
   },
   "replaceability": {
    "percent": 18,
+   "cantDo": 82,
    "quip": "The AI can’t find a USB-C adapter either."
   }
  },
  "123456789": {
   "seed": 123456789,
   "code": "21i3v9",
+  "version": 2,
   "meetingTitle": "Retro of the retro",
   "timerStart": 7346,
   "themeOffset": 3,
   "jobTitle": "Regional Ambassador of Prompt Operations",
   "tool": "LeaveMate Pro",
   "stats": [
+   {
+    "id": "pet-cameo",
+    "topic": "home",
+    "screen": "deck",
+    "formula": null,
+    "value": 126,
+    "display": "126",
+    "lead": "Your pet joined",
+    "label": "calls uninvited",
+    "short": "uninvited pet cameos",
+    "quip": "It got more reactions than your slides.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
    {
     "id": "sorry-late-reply",
     "topic": "email",
@@ -508,6 +538,21 @@
     "quip": "Almost one in five polite people say it’s in case of an uprising. Smart.",
     "citation": null,
     "badge": "of people who are polite to chatbots",
+    "grid": null
+   },
+   {
+    "id": "doorbell",
+    "topic": "home",
+    "screen": "deck",
+    "formula": null,
+    "value": 75,
+    "display": "75",
+    "lead": "The doorbell rang during",
+    "label": "calls",
+    "short": "doorbell interruptions",
+    "quip": "The parcel was for your neighbour.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -554,37 +599,12 @@
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "training-slides",
-    "topic": "training",
-    "screen": "deck",
-    "formula": null,
-    "value": 857,
-    "display": "857",
-    "lead": "You clicked “Next” through",
-    "label": "slides of mandatory training",
-    "short": "mandatory training slides",
-    "quip": "Your score: 100%. Your recall: the colour of the Next button.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "mute-minutes",
-    "topic": "calls",
-    "screen": "deck",
-    "formula": null,
-    "value": 179,
-    "display": "179",
-    "lead": "You talked for",
-    "label": "minutes while accidentally on mute",
-    "short": "minutes talking on mute",
-    "quip": "Your best points of the year, heard only by a houseplant.",
-    "citation": null,
-    "badge": "of people talking on mute",
-    "grid": null
    }
+  ],
+  "summaryStatIds": [
+   "pet-cameo",
+   "sorry-late-reply",
+   "doorbell"
   ],
   "wrappedSlides": [
    {
@@ -688,12 +708,14 @@
   },
   "replaceability": {
    "percent": 56,
+   "cantDo": 44,
    "quip": "Nobody asks the chatbot about its weekend. They ask you."
   }
  },
  "2654435761": {
   "seed": 2654435761,
   "code": "17wdrqp",
+  "version": 2,
   "meetingTitle": "Alignment on the alignment",
   "timerStart": 5044,
   "themeOffset": 3,
@@ -713,6 +735,36 @@
     "quip": "149 times the answer was silence, which is also an answer.",
     "citation": null,
     "badge": "of “Can you hear me?” askers worldwide",
+    "grid": null
+   },
+   {
+    "id": "just-seeing-this",
+    "topic": "chat",
+    "screen": "deck",
+    "formula": null,
+    "value": 215,
+    "display": "215",
+    "lead": "You typed “sorry, just seeing this”",
+    "label": "times",
+    "short": "times you typed “sorry, just seeing this”",
+    "quip": "You had seen it.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "window-switches",
+    "topic": "notifications",
+    "screen": "deck",
+    "formula": null,
+    "value": 393286,
+    "display": "393,286",
+    "lead": "You switched windows",
+    "label": "times",
+    "short": "times you switched windows",
+    "quip": "Neither window was the one you needed.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -774,46 +826,21 @@
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "ai-prompting",
-    "topic": "ai",
-    "screen": "deck",
-    "formula": null,
-    "value": 977,
-    "display": "977",
-    "lead": "You spent",
-    "label": "minutes prompting an AI to do 5-minute tasks",
-    "short": "minutes prompting for 5-minute tasks",
-    "quip": "People using AI felt 20% faster. One study clocked them 19% slower. You felt great.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "ai-wrong",
-    "topic": "ai",
-    "screen": "deck",
-    "formula": null,
-    "value": 394,
-    "display": "394",
-    "lead": "You told an AI “no, that’s wrong”",
-    "label": "times",
-    "short": "times you told an AI “no, that’s wrong”",
-    "quip": "32 times it was right and you were wrong. It apologised anyway.",
-    "citation": null,
-    "badge": "of people arguing with chatbots",
-    "grid": null
    }
+  ],
+  "summaryStatIds": [
+   "just-seeing-this",
+   "window-switches",
+   "status-green"
   ],
   "wrappedSlides": [
    {
     "kind": "top-percent",
-    "statId": "ai-wrong",
+    "statId": "hear-me",
     "percent": 0.9,
     "display": "0.9%",
     "lead": "You’re in the top",
-    "label": "of people arguing with chatbots"
+    "label": "of “Can you hear me?” askers worldwide"
    },
    {
     "kind": "meeting-aura",
@@ -911,12 +938,14 @@
   },
   "replaceability": {
    "percent": 15,
+   "cantDo": 85,
    "quip": "The AI has never fixed the printer with a stern look. You have."
   }
  },
  "4294967295": {
   "seed": 4294967295,
   "code": "1z141z3",
+  "version": 2,
   "meetingTitle": "Quick sync (90 min)",
   "timerStart": 4343,
   "themeOffset": 4,
@@ -949,6 +978,21 @@
     "label": "pages of emails, decks and spreadsheets",
     "short": "pages scrolled",
     "quip": "On A4 that’s 27.3 km, or 1.3 times the length of Manhattan. Mostly email signatures.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "small-colleague",
+    "topic": "home",
+    "screen": "deck",
+    "formula": null,
+    "value": 174,
+    "display": "174",
+    "lead": "A small colleague interrupted",
+    "label": "meetings",
+    "short": "interruptions by a small colleague",
+    "quip": "Their agenda was snacks. It was the clearest agenda all year.",
     "citation": null,
     "badge": null,
     "grid": null
@@ -999,35 +1043,25 @@
     "grid": null
    },
    {
-    "id": "typing-vanished",
+    "id": "just-seeing-this",
     "topic": "chat",
     "screen": "deck",
     "formula": null,
-    "value": 422,
-    "display": "422",
-    "lead": "The “is typing…” bubble appeared and vanished",
+    "value": 180,
+    "display": "180",
+    "lead": "You typed “sorry, just seeing this”",
     "label": "times",
-    "short": "vanished “is typing…” bubbles",
-    "quip": "122 times the message finally arrived. It said ‘ok’.",
+    "short": "times you typed “sorry, just seeing this”",
+    "quip": "You had seen it twice. Once on your phone, in the queue for coffee.",
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "finds-you-well",
-    "topic": "email",
-    "screen": "deck",
-    "formula": null,
-    "value": 89,
-    "display": "89",
-    "lead": "You wrote “I hope this email finds you well”",
-    "label": "times",
-    "short": "times you hoped an email found someone well",
-    "quip": "It found 63 people well. The rest it just found.",
-    "citation": null,
-    "badge": "of people hoping emails find others well",
-    "grid": null
    }
+  ],
+  "summaryStatIds": [
+   "scroll-pages",
+   "small-colleague",
+   "adapter-ask"
   ],
   "wrappedSlides": [
    {
@@ -1035,7 +1069,7 @@
     "genres": [
      "Expense-report blues",
      "Prompt engineering (amateur)",
-     "Spreadsheet noir"
+     "Doorbell disco"
     ]
    },
    {
@@ -1072,8 +1106,8 @@
    }
   ],
   "persona": {
-   "name": "The Out-of-Office Poet",
-   "description": "Limited access to email. Unlimited access to a sun lounger."
+   "name": "The Institutional Memory",
+   "description": "You remember why every workaround exists. Nobody asks."
   },
   "participants": [
    {
@@ -1122,6 +1156,7 @@
   },
   "replaceability": {
    "percent": 46,
+   "cantDo": 54,
    "quip": "It can summarise the meeting. You made it bearable."
   }
  }

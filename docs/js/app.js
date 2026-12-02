@@ -6,7 +6,7 @@ import { generateWrap, THEME_COUNT } from './wrap.js';
 import { newSeed, parseCode, toCode } from './rng.js';
 import { fmt, fmt1 } from './format.js';
 import { decodeProfile } from './profile.js';
-import { readLink, linkHash } from './link.js';
+import { readLink, linkHash, COLOURS } from './link.js';
 import { ownCodes, rememberOwn } from './session.js';
 
 const { notetakerStatuses } = content;
@@ -24,6 +24,14 @@ const ui = {
   lobbyMeta: $('lobby-meta'),
   lobbyCredits: $('lobby-credits'),
   previewVideo: $('preview-video'),
+  previewLabel: $('preview-label'),
+  lobbyMic: $('lobby-mic'),
+  lobbyMicLabel: $('lobby-mic-label'),
+  lobbyCam: $('lobby-cam'),
+  skipOwn: $('skip-own'),
+  skipRandom: $('skip-random'),
+  summaryActions: $('summary-actions'),
+  creditsBox: document.querySelector('.call-credits'),
   join: $('join'),
   call: $('call'),
   meetingTitle: $('meeting-title'),
@@ -41,7 +49,7 @@ const ui = {
 };
 
 // `answers` are the /custom/ survey answers behind a tailored wrap, or null.
-const state = { wrap: null, answers: null, shared: false, slides: [], index: 0, timerId: null };
+const state = { wrap: null, answers: null, shared: false, colour: null, joinMuted: false, slides: [], index: 0, timerId: null };
 
 // ── Tiny DOM helper ──────────────────────────────────────────────────────────
 
@@ -69,18 +77,29 @@ function loadWrap({ fresh = false } = {}) {
   let seed = fresh ? null : parseCode(link.code);
   const answers = fresh ? state.answers : decodeProfile(link.profile);
   let shared = false;
+  // A link replays the joke pool it was made with (no `v` = the first live pool);
+  // new wraps use the latest one.
+  let version = content.CONTENT_VERSION;
   if (seed === null) {
     seed = newSeed();
     rememberOwn(toCode(seed));
   } else {
     shared = !ownCodes().includes(toCode(seed));
+    version = Math.min(link.version ?? 1, content.CONTENT_VERSION);
   }
-  state.wrap = generateWrap(seed, content, answers);
+  state.wrap = generateWrap(seed, content, answers, version);
   state.answers = answers;
-  history.replaceState(null, '', `${location.pathname}${linkHash(state.wrap.code, state.wrap.profile)}`);
+  state.colour = fresh ? null : link.colour;
   state.shared = shared;
   state.slides = buildSlides(state.wrap);
   state.index = 0;
+  writeLink();
+}
+
+// Puts the current wrap (and its card colour) in the address bar, ready to share.
+function writeLink() {
+  const { code, profile, version } = state.wrap;
+  history.replaceState(null, '', `${location.pathname}${linkHash(code, profile, { version, colour: state.colour })}`);
 }
 
 // ── Lobby ────────────────────────────────────────────────────────────────────
@@ -96,6 +115,8 @@ function renderLobby() {
   ui.lobbyTailored.textContent = wrap.tailoredTo ? `Tailored to: ${wrap.tailoredTo}.` : '';
   ui.lobbyMeta.textContent = `“${wrap.meetingTitle}” has started. ${people[0]}, ${people[1]} and the AI notetaker are already in the call.`;
   ui.join.textContent = state.shared ? 'Join and see their 2026' : 'Join and see my 2026';
+  // Someone else's wrap: offer to skip straight to your own.
+  ui.skipOwn.hidden = !state.shared;
 
   ui.previewVideo.querySelector('img')?.remove();
   if (wrap.lobbyPhoto) {
@@ -122,6 +143,7 @@ function joinCall() {
   ui.meetingTitle.textContent = state.wrap.meetingTitle;
   renderTiles();
   startTimer(state.wrap.timerStart);
+  setMuted(state.joinMuted);
   show(0, { focus: true });
 }
 
@@ -233,9 +255,10 @@ function buildSlides(wrap) {
 
   const phrasesTheme = nextTheme();
   const personaTheme = nextTheme();
+  const summaryTheme = nextTheme();
   slides.push({ kind: 'phrases', render: (n, t) => phrasesSlide(phrasesTheme, n, t) });
   slides.push({ kind: 'persona', render: (n, t) => personaSlide(personaTheme, n, t) });
-  slides.push({ kind: 'summary', render: summarySlide });
+  slides.push({ kind: 'summary', theme: summaryTheme, render: (n, t) => summarySlide(n, t, summaryTheme) });
   return slides;
 }
 
@@ -247,7 +270,9 @@ function formatCount(format) {
 
 // The Wrapped-style slides: top 0.4%, top genres, top collaborator, work age, aura, on repeat.
 function formatSlide(format, theme, index, total) {
-  const slide = (...children) => el('article', { class: `slide theme-${theme} format-${format.kind}` }, ...children, footer(index, total));
+  // The aura's colour swatches sit on paper so they never vanish into a matching background.
+  const slideTheme = format.kind === 'meeting-aura' ? 'paper' : theme;
+  const slide = (...children) => el('article', { class: `slide theme-${slideTheme} format-${format.kind}` }, ...children, footer(index, total));
   const big = (display) => el('p', { class: 'big', 'aria-hidden': 'true', style: `--chars:${display.length}` }, display);
   switch (format.kind) {
     case 'top-percent':
@@ -297,17 +322,25 @@ function formatSlide(format, theme, index, total) {
   }
 }
 
-function footer(index, total) {
+function footer(index, total, left = 'Confidential. Do not forward.') {
   return el('footer', { class: 'slide-foot' },
-    el('span', {}, 'Confidential. Do not forward.'),
+    el('span', { 'aria-hidden': left.startsWith('Confidential') ? 'true' : null }, left),
     el('span', {}, `Slide ${index + 1} of ${total}`),
   );
 }
 
+// Bare counts ("times") read better number-first: "412 / times you asked “Can you hear me?”".
+const isBareCount = (stat) => stat.label === 'time' || stat.label === 'times';
+
+function statHeadline(stat) {
+  const hidden = el('span', { class: 'visually-hidden' }, `${stat.display} `);
+  if (isBareCount(stat)) return [bigNumber(stat), el('p', { class: 'label' }, hidden, stat.short)];
+  return [el('p', { class: 'lead' }, stat.lead), bigNumber(stat), el('p', { class: 'label' }, hidden, stat.label)];
+}
+
 function bigNumber(stat) {
-  return [
-    el('p', { class: 'big', 'aria-hidden': 'true', style: `--chars:${stat.display.length}` }, stat.display),
-  ];
+  const short = stat.display.length <= 3 ? ' big-short' : '';
+  return el('p', { class: `big${short}`, 'aria-hidden': 'true', style: `--chars:${stat.display.length}` }, stat.display);
 }
 
 function introSlide(index, total) {
@@ -319,16 +352,17 @@ function introSlide(index, total) {
   );
 }
 
+// Number on the left, quip on the right (stacked on phones).
 function statSlide(stat, theme, index, total) {
-  return el('article', { class: `slide theme-${theme}` },
-    el('p', { class: 'lead' }, stat.lead),
-    bigNumber(stat),
-    el('p', { class: 'label' }, el('span', { class: 'visually-hidden' }, `${stat.display} `), stat.label),
-    el('p', { class: 'quip' }, stat.quip),
-    stat.citation &&
-      el('p', { class: 'citation' },
-        el('a', { href: stat.citation.href, target: '_blank', rel: 'noopener' }, stat.citation.label),
-      ),
+  return el('article', { class: `slide stat-slide theme-${theme}` },
+    el('div', { class: 'stat-main' }, statHeadline(stat)),
+    el('div', { class: 'stat-side' },
+      el('p', { class: 'quip' }, stat.quip),
+      stat.citation &&
+        el('p', { class: 'citation' },
+          el('a', { href: stat.citation.href, target: '_blank', rel: 'noopener' }, stat.citation.label),
+        ),
+    ),
     footer(index, total),
   );
 }
@@ -349,11 +383,7 @@ function sheetSlide(stat, index, total) {
       el('span', { class: 'sheet-formula' }, stat.formula),
     ),
     el('div', { class: 'sheet-grid', 'aria-hidden': 'true' }, cells),
-    el('div', { class: 'sheet-cell' },
-      el('p', { class: 'lead' }, stat.lead),
-      bigNumber(stat),
-      el('p', { class: 'label' }, el('span', { class: 'visually-hidden' }, `${stat.display} `), stat.label),
-    ),
+    el('div', { class: 'sheet-cell' }, statHeadline(stat)),
     el('aside', { class: 'sheet-note' }, el('span', { class: 'visually-hidden' }, 'Comment: '), stat.quip),
     footer(index, total),
   );
@@ -381,33 +411,99 @@ function personaSlide(theme, index, total) {
   );
 }
 
-function summarySlide(index, total) {
+// ── Summary card ─────────────────────────────────────────────────────────────
+// The card is what people screenshot: it holds only the wrap. Its actions live
+// in a panel below the slide (renderSummaryActions).
+
+const COLOUR_NAMES = {
+  blue: 'Synergy Blue',
+  yellow: 'Highlighter Yellow',
+  red: 'Conflict Red',
+  green: 'Spreadsheet Green',
+  pink: 'Sticky-Note Pink',
+  paper: 'Paper',
+};
+
+// The name on the card stays on this screen: it's never put in the link.
+const nameKey = () => `corporate-wrapped:name:${state.wrap.code}`;
+function readName() {
+  try {
+    return sessionStorage.getItem(nameKey()) ?? '';
+  } catch {
+    return '';
+  }
+}
+function saveName(name) {
+  try {
+    sessionStorage.setItem(nameKey(), name);
+  } catch {
+    // No storage: the name just won't survive a reload.
+  }
+}
+const cardKicker = (name) => (name.trim() ? `${name.trim()}’s Corporate Wrapped 2026` : 'Corporate Wrapped 2026');
+
+function summarySlide(index, total, defaultTheme) {
   const { wrap } = state;
+  const theme = state.colour ?? defaultTheme;
+  const picks = wrap.stats.filter((s) => wrap.summaryStatIds.includes(s.id));
+  return el('article', { class: `slide summary theme-${theme}` },
+    el('p', { class: 'summary-kicker' }, cardKicker(readName())),
+    el('h2', { class: 'summary-title' }, wrap.jobTitle),
+    el('p', { class: 'summary-persona' }, wrap.persona.name),
+    el('ul', { class: 'summary-stats' }, picks.map((s) => el('li', {}, el('strong', {}, s.display), ` ${s.short}`))),
+    el('p', { class: 'summary-line' }, 'Top phrase: ', el('strong', {}, `“${wrap.topPhrases[0].text}”`)),
+    el('p', { class: 'summary-line' },
+      'Parts of your job AI can’t do: ', el('strong', {}, `${wrap.replaceability.cantDo}%`), `. ${wrap.replaceability.quip}`,
+    ),
+    footer(index, total, 'wrapped.by-benny.de'),
+  );
+}
+
+function renderSummaryActions(defaultTheme) {
+  const { wrap } = state;
+  const current = state.colour ?? defaultTheme;
   const status = el('p', { class: 'share-status', role: 'status' });
   // Two ways to the next wrap: fully random, or via the survey. On your own
   // tailored wrap the survey opens with your answers filled in.
   const surveyHref = !state.shared && wrap.profile ? `custom/#p=${wrap.profile}` : 'custom/';
-  const nextActions = [
-    el('button', { class: 'btn btn-outline', type: 'button', onclick: newRandomWrap }, NEXT_WRAP_LABELS.random),
-    el('a', { class: 'btn btn-outline', href: surveyHref }, NEXT_WRAP_LABELS.tailored),
-  ];
-  return el('article', { class: 'slide theme-paper summary' },
-    el('p', { class: 'summary-kicker' }, 'Corporate Wrapped 2026'),
-    el('h2', { class: 'summary-title' }, wrap.jobTitle),
-    el('p', { class: 'summary-persona' }, wrap.persona.name),
-    el('ul', { class: 'summary-stats' },
-      wrap.stats.slice(0, 3).map((s) => el('li', {}, el('strong', {}, s.display), ` ${s.short}`)),
+  const swatches = COLOURS.map((colour) =>
+    el('button', {
+      class: `swatch swatch-${colour}`,
+      type: 'button',
+      'aria-label': `Card colour: ${COLOUR_NAMES[colour]}`,
+      'aria-pressed': String(colour === current),
+      onclick: () => {
+        state.colour = colour;
+        writeLink();
+        show(state.index);
+        ui.summaryActions.querySelector(`.swatch-${colour}`)?.focus();
+      },
+    }),
+  );
+  const nameInput = el('input', {
+    class: 'name-input',
+    type: 'text',
+    maxlength: '24',
+    value: readName(),
+    placeholder: 'Your name, for the screenshot',
+    'aria-label': 'Name on the card. It stays on your screen and is never shared.',
+    oninput: (event) => {
+      saveName(event.target.value);
+      const kicker = ui.screen.querySelector('.summary-kicker');
+      if (kicker) kicker.textContent = cardKicker(event.target.value);
+    },
+  });
+  ui.summaryActions.replaceChildren(
+    el('div', { class: 'actions-row' },
+      el('button', { class: 'btn btn-primary', type: 'button', onclick: () => shareWrap(status) }, 'Share my wrap'),
+      el('button', { class: 'btn btn-quiet', type: 'button', onclick: newRandomWrap }, NEXT_WRAP_LABELS.random),
+      el('a', { class: 'btn btn-quiet', href: surveyHref }, NEXT_WRAP_LABELS.tailored),
     ),
-    el('p', { class: 'summary-line' }, 'Top phrase: ', el('strong', {}, `“${wrap.topPhrases[0].text}”`)),
-    el('p', { class: 'summary-line' },
-      'Chance AI could do your job: ', el('strong', {}, `${wrap.replaceability.percent}%`), `. ${wrap.replaceability.quip}`,
-    ),
-    el('div', { class: 'summary-actions' },
-      el('button', { class: 'btn btn-ink', type: 'button', onclick: () => shareWrap(status) }, 'Share my wrap'),
-      nextActions,
+    el('div', { class: 'actions-row actions-personalise' },
+      el('div', { class: 'swatches', role: 'group', 'aria-label': 'Card colour' }, swatches),
+      nameInput,
     ),
     status,
-    footer(index, total),
   );
 }
 
@@ -420,6 +516,10 @@ function show(index, { focus = false } = {}) {
 
   ui.prev.disabled = state.index === 0;
   ui.next.disabled = state.index === total - 1;
+
+  // The summary's actions live below the card, so screenshots of the card stay clean.
+  ui.summaryActions.hidden = slide.kind !== 'summary';
+  if (slide.kind === 'summary') renderSummaryActions(slide.theme);
 
   const botStatus = ui.tiles.querySelector('[data-status="bot"]');
   if (botStatus) {
@@ -510,15 +610,54 @@ ui.leaveDialog.addEventListener('close', () => {
 // Tap the left third of the slide to go back, anywhere else to go forward.
 ui.screen.addEventListener('click', (event) => {
   if (event.target.closest('a, button, input, .summary')) return;
+  // A click outside the open credits popover just closes it.
+  if (ui.creditsBox.open) {
+    ui.creditsBox.open = false;
+    return;
+  }
   if (window.getSelection()?.toString()) return;
   const { left, width } = ui.screen.getBoundingClientRect();
   go(event.clientX - left < width / 3 ? -1 : 1);
 });
 
+// The left third goes back: show it with the cursor.
+ui.screen.addEventListener('mousemove', (event) => {
+  const { left, width } = ui.screen.getBoundingClientRect();
+  ui.screen.classList.toggle('is-back', event.clientX - left < width / 3 && state.index > 0);
+});
+
+// ── Lobby: device toggles and skipping a colleague's wrap ───────────────────
+
+ui.lobbyMic.addEventListener('click', () => {
+  state.joinMuted = !state.joinMuted;
+  ui.lobbyMic.setAttribute('aria-pressed', String(state.joinMuted));
+  ui.lobbyMicLabel.textContent = state.joinMuted ? 'Join muted' : 'Mic on';
+});
+
+ui.lobbyCam.addEventListener('click', () => {
+  const on = ui.lobbyCam.getAttribute('aria-pressed') !== 'true';
+  ui.lobbyCam.setAttribute('aria-pressed', String(on));
+  ui.previewVideo.classList.toggle('is-background-off', !on);
+  ui.previewLabel.textContent = on ? 'Camera off. Background on.' : 'Camera off. Background off. Bold.';
+});
+
+ui.skipRandom.addEventListener('click', () => {
+  state.answers = null;
+  loadWrap({ fresh: true });
+  renderLobby();
+  ui.join.focus();
+});
+
 document.addEventListener('keydown', (event) => {
   if (ui.call.hidden || ui.leaveDialog.open) return;
+  if (event.target.closest?.('input, textarea')) return; // typing a name, not changing slides
   if (event.altKey || event.ctrlKey || event.metaKey) return;
-  const onControl = event.target.closest?.('a, button, input, textarea, select');
+  if (event.key === 'Escape' && ui.creditsBox.open) {
+    ui.creditsBox.open = false;
+    ui.creditsBox.querySelector('summary').focus();
+    return;
+  }
+  const onControl = event.target.closest?.('a, button, input, textarea, select, summary');
   if (event.key === 'ArrowRight' || event.key === 'PageDown') {
     event.preventDefault();
     go(1);
@@ -539,3 +678,8 @@ window.addEventListener('hashchange', () => {
 
 loadWrap();
 renderLobby();
+
+// Clicking anywhere outside the open credits popover closes it.
+document.addEventListener('click', (event) => {
+  if (ui.creditsBox.open && !event.target.closest('.call-credits')) ui.creditsBox.open = false;
+});

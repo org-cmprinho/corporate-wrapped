@@ -373,8 +373,7 @@ a { color: inherit; }
   font-size: 0.8125rem;
 }
 .credits a { color: var(--chrome-ink); }
-.preview .credits { margin-top: 8px; }
-.call-credits { padding: 8px 16px 0; text-align: center; }
+.preview .credits { margin-top: 10px; }
 
 .toolbar {
   display: flex;
@@ -419,19 +418,16 @@ a { color: inherit; }
 #mic[aria-pressed='true'] .icon-mic { display: none; }
 #mic[aria-pressed='true'] .icon-mic-off { display: block; }
 
+/* "You're on mute" sits in the top bar, clear of the slide. */
 .mute-pill {
-  position: fixed;
-  left: 50%;
-  bottom: 84px;
-  translate: -50% 0;
   margin: 0;
-  padding: 8px 16px;
+  padding: 3px 12px;
   border-radius: 999px;
   background: var(--leave);
   color: #fff;
   font-weight: 650;
-  font-size: 0.9375rem;
-  pointer-events: none;
+  font-size: 0.8125rem;
+  white-space: nowrap;
 }
 .mute-pill:empty { display: none; }
 
@@ -555,22 +551,23 @@ a { color: inherit; }
 
 /* ── Summary ─────────────────────────────────────────────────────────────── */
 
+/* The card people screenshot: loud theme, big title, the address in the footer. */
 .summary {
   justify-content: flex-start;
-  gap: 1.6cqh;
+  gap: 1.8cqh;
   padding-top: 6cqh;
   cursor: default;
 }
-.summary-kicker { font-size: clamp(0.85rem, 2.6cqh, 1.1rem); font-weight: 600; }
+.summary-kicker { font-size: clamp(0.9rem, 3cqh, 1.25rem); font-weight: 650; }
 .summary-title {
-  font-size: clamp(1.6rem, 8cqh, 4rem);
+  font-size: clamp(1.8rem, 11cqh, 5.2rem);
   font-stretch: 62%;
   font-weight: 900;
-  line-height: 0.92;
-  max-width: 22ch;
+  line-height: 0.9;
+  max-width: 20ch;
   text-wrap: balance;
 }
-.summary-persona { font-size: clamp(1rem, 3.6cqh, 1.6rem); font-weight: 650; }
+.summary-persona { font-size: clamp(1.1rem, 5cqh, 2.2rem); font-weight: 750; font-stretch: 80%; }
 .summary-stats {
   padding: 0;
   list-style: none;
@@ -581,30 +578,62 @@ a { color: inherit; }
 .summary-stats li {
   padding: 1.6cqh 1.4cqw;
   border-radius: 6px;
-  background: var(--stat-bg, var(--highlighter));
-  color: var(--navy);
-  font-size: clamp(0.8rem, 2.5cqh, 1.05rem);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: clamp(0.8rem, 2.6cqh, 1.1rem);
   line-height: 1.2;
 }
-.summary-stats li:nth-child(2) { --stat-bg: var(--sticky-pink); }
-.summary-stats li:nth-child(3) { --stat-bg: var(--spreadsheet-green); }
 .summary-stats strong {
   display: block;
-  font-size: clamp(1.6rem, 7cqh, 3.2rem);
+  font-size: clamp(1.6rem, 8cqh, 3.6rem);
   font-stretch: 62%;
   font-weight: 900;
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
 }
-.summary-line { font-size: clamp(0.9rem, 2.9cqh, 1.25rem); max-width: 60ch; }
-.summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.6cqh; }
-.summary-actions .btn { min-height: 44px; }
-.share-status { min-height: 1.4em; font-size: 0.9375rem; }
+.summary-line { font-size: clamp(0.9rem, 3cqh, 1.3rem); max-width: 60ch; }
+
+/* The summary's actions: below the slide, outside the screenshot. */
+.summary-actions {
+  display: grid;
+  gap: 8px;
+  padding: 10px var(--gap) 0;
+  justify-items: center;
+}
+.actions-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.actions-row .btn { min-height: 44px; }
+.swatches { display: flex; gap: 6px; }
+.swatch {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--graphite), 0 0 0 5px var(--chrome-ink); }
+.swatch-blue { background: var(--synergy-blue); }
+.swatch-yellow { background: var(--highlighter); }
+.swatch-red { background: var(--conflict-red); }
+.swatch-green { background: var(--spreadsheet-green); }
+.swatch-pink { background: var(--sticky-pink); }
+.swatch-paper { background: var(--paper); }
+.name-input {
+  width: min(260px, 60vw);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-raised);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--chrome-ink);
+  font: inherit;
+}
+.name-input::placeholder { color: var(--chrome-dim); }
+.share-status { margin: 0; min-height: 1.4em; font-size: 0.9375rem; color: var(--chrome-ink); }
 .share-status input {
   width: min(100%, 36ch);
   margin-left: 6px;
   padding: 4px 8px;
-  border: 1px solid var(--navy);
+  border: 1px solid var(--panel-raised);
   border-radius: 4px;
   font: inherit;
 }
@@ -745,9 +774,9 @@ a { color: inherit; }
     flex-direction: row;
     gap: 6px;
   }
-  .tile { flex: 1; aspect-ratio: auto; height: 58px; }
-  .tile-name { left: 4px; right: 4px; bottom: 4px; padding: 2px 6px; font-size: 0.6875rem; }
-  .tile-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile { flex: 1; aspect-ratio: auto; height: 76px; }
+  .tile-name { left: 4px; right: 4px; bottom: 4px; padding: 3px 6px; font-size: 0.75rem; line-height: 1.2; }
+  .tile-status { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .bot-avatar { inset: 0; place-items: start; padding: 4px 6px; }
   .bot-face { width: 22px; height: 22px; border-radius: 6px; font-size: 0.625rem; }
   .tile-no-photo .tile-initials { display: none; }
@@ -761,17 +790,19 @@ a { color: inherit; }
   .title-xl { font-size: clamp(2.6rem, 10cqh, 5rem); }
   .ranking li { font-size: clamp(1rem, 3cqh, 1.4rem); }
 
-  .summary { padding: max(44px, 5cqh) 6cqw 9cqh; gap: 1cqh; overflow-y: auto; }
-  .summary-kicker { font-size: 0.8125rem; }
-  .summary-title { font-size: clamp(1.5rem, 4.6cqh, 2.4rem); }
-  .summary-persona { font-size: 1rem; }
+  .summary { padding: max(44px, 5cqh) 6cqw 9cqh; gap: 1.2cqh; overflow-y: auto; }
+  .summary-kicker { font-size: 0.875rem; }
+  .summary-title { font-size: clamp(1.7rem, 6cqh, 3rem); }
+  .summary-persona { font-size: 1.15rem; }
   .summary-stats { grid-template-columns: 1fr; gap: 5px; }
   .summary-stats li { display: flex; align-items: baseline; gap: 8px; padding: 5px 10px; font-size: 0.875rem; }
-  .summary-stats strong { display: inline; flex: none; font-size: 1.4rem; }
+  .summary-stats strong { display: inline; flex: none; font-size: 1.5rem; }
   .summary-line { font-size: 0.9375rem; line-height: 1.3; }
-  .summary-actions { gap: 8px; }
-  .summary-actions .btn { flex: 1; min-height: 42px; padding: 0 10px; font-size: 0.9375rem; white-space: nowrap; }
-  .summary-actions .btn-ink { flex-basis: 100%; }
+  .summary-actions { padding: 8px 8px 0; gap: 6px; }
+  .actions-row .btn { flex: 1; min-height: 42px; padding: 0 10px; font-size: 0.9375rem; white-space: nowrap; }
+  .actions-row .btn-primary { flex-basis: 100%; }
+  .swatch { width: 28px; height: 28px; }
+  .name-input { flex: 1; min-width: 0; }
   .share-status { min-height: 0; }
 
   .sheet-cell { left: 6cqw; top: 16cqh; width: 88cqw; }
@@ -780,13 +811,11 @@ a { color: inherit; }
   .sheet-note::before { left: 20px; top: -14px; border-right-color: transparent; border-bottom-color: #FFF6A8; }
   .sheet-grid { grid-template-columns: 8cqw repeat(5, 1fr); }
 
-  .call-credits { padding: 6px 12px 0; font-size: 0.6875rem; }
   .toolbar { gap: 6px; padding: 8px 8px max(10px, env(safe-area-inset-bottom)); }
   .tool { padding: 0 14px; }
   .tool .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .tool-primary { flex: 1; justify-content: center; max-width: 220px; }
   .tool-primary .tool-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .mute-pill { bottom: 76px; }
   .presenting { top: 8px; font-size: 0.75rem; }
 }
 
@@ -940,4 +969,133 @@ a { color: inherit; }
   .ranking-genres li { font-size: clamp(1.3rem, 4.4cqh, 2rem); }
   .aura li { grid-template-columns: 1fr; gap: 1.5cqh; }
   .aura-swatch { width: clamp(44px, 9cqh, 80px); }
+}
+
+/* ── Round 3: lobby as a pre-join screen ─────────────────────────────────── */
+
+@media (min-width: 761px) {
+  .preview { order: -1; } /* the join column comes first in the DOM (tab order) */
+}
+.join-meta {
+  color: var(--chrome-ink);
+  font-size: 1.0625rem;
+}
+.join-meta::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #FF5A52;
+  vertical-align: 2px;
+}
+.skip-own { margin: 14px 0 0; color: var(--chrome-dim); }
+.skip-own a { color: var(--chrome-ink); }
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chrome-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.device-toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#lobby-mic[aria-pressed='true'] { background: var(--leave); color: #fff; }
+#lobby-mic[aria-pressed='true'] .icon-mic { display: none; }
+#lobby-mic[aria-pressed='true'] .icon-mic-off { display: block; }
+#lobby-cam[aria-pressed='false'] { background: var(--panel); color: var(--chrome-dim); }
+.preview-you {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--chrome-dim);
+}
+.preview-video.is-background-off img { display: none; }
+.preview-video.is-background-off .preview-you { display: grid; }
+
+/* ── Round 3: top bar with mute pill and photo credits ───────────────────── */
+
+.call-bar { position: relative; }
+.call-title { flex: 1; min-width: 0; }
+.call-credits { position: relative; font-size: 0.8125rem; color: var(--chrome-dim); }
+.call-credits summary { cursor: pointer; list-style: none; padding: 4px 8px; border-radius: 6px; }
+.call-credits summary::-webkit-details-marker { display: none; }
+.call-credits summary:hover { color: var(--chrome-ink); }
+.call-credits[open] .credits {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 5;
+  width: min(320px, 80vw);
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  line-height: 1.5;
+}
+
+/* ── Round 3: stat slides ────────────────────────────────────────────────── */
+
+/* Short numbers ("18", "412") get much bigger. */
+.big-short { font-size: min(calc(90cqw / (var(--chars, 4) * 0.46)), 52cqh); }
+
+/* Desktop: number on the left, quip on the right. */
+@media (min-width: 761px) {
+  .stat-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    column-gap: 5cqw;
+  }
+  .stat-main { container-type: inline-size; }
+  .stat-main .big { font-size: min(calc(96cqw / (var(--chars, 4) * 0.46)), 42cqh); }
+  .stat-main .big-short { font-size: min(calc(96cqw / (var(--chars, 4) * 0.46)), 58cqh); }
+  .stat-side { align-self: end; padding-bottom: 2cqh; }
+  .stat-side .quip { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .big-short { font-size: min(calc(86cqw / (var(--chars, 4) * 0.46)), 32cqh); }
+}
+
+/* The fake citation is a real tap target, not a 16px line inside the tap-to-advance zone. */
+.citation a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+
+/* The left third of the slide goes back. */
+.screen.is-back { cursor: w-resize; }
+
+/* ── Round 3: short screens (phones held sideways) ───────────────────────── */
+
+@media (max-height: 500px) {
+  .call { height: auto; min-height: 100dvh; overflow: visible; }
+  .stage { min-height: 86dvh; }
+  .tiles, .presenting { display: none; }
+  .call-body { grid-template-columns: 1fr; }
+  .call-bar { padding: 4px 12px; }
+  .summary { overflow-y: auto; padding-bottom: 4cqh; }
+  .summary .slide-foot { display: none; }
+  .toolbar { padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* ── Round 3: survey validation ──────────────────────────────────────────── */
+
+.question { scroll-margin-top: 24px; }
+.question.is-missing { box-shadow: inset 0 0 0 2px var(--conflict-red); }
+.question-error { clear: both; margin: 10px 0 0; color: #FF8A80; font-weight: 650; }
+.question-error:empty { display: none; }
+
+/* ── Review fix: never wider than the screen ─────────────────────────────── */
+/* Without an explicit column, the top bar's and toolbar's min-content widened the
+   whole call on phones (long meeting titles, the mute pill, "Photo credits"). */
+.call { grid-template-columns: minmax(0, 1fr); }
+.call-bar, .toolbar { min-width: 0; }
+.mute-pill { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tool { min-width: 0; }
+@media (max-width: 760px) {
+  .call-bar { gap: 8px; }
+  .call-credits summary { padding: 4px; }
 }

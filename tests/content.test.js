@@ -74,7 +74,7 @@ test('slide themes in styles.css have at least 4.5:1 contrast', () => {
   }
 });
 
-const TAGS = new Set(['meetings', 'video', 'office', 'commute', 'manager', 'ai', 'spreadsheets', 'slides', 'tool', 'travel', 'printing', 'coffee', 'email', 'general']);
+const TAGS = new Set(['meetings', 'video', 'office', 'commute', 'manager', 'ai', 'spreadsheets', 'slides', 'tool', 'travel', 'printing', 'coffee', 'email', 'general', 'chat', 'home', 'pets', 'kids', 'timezones', 'newbie', 'veteran']);
 
 test('every stat, persona and tagged phrase uses known tags', () => {
   for (const s of content.stats) {

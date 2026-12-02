@@ -105,9 +105,11 @@ Add an entry to `stats` in [`docs/js/content/en.js`](docs/js/content/en.js):
 - `weight: 2`: shown more often.
 - `scale: 'log'`: draws small values more often than big ones. Use it for skewed real-world numbers, like unread emails, where the median is about 5 but the mean is 500.
 - `badge: 'of “Can you hear me?” askers worldwide'`: lets the "You're in the top 0.4%" slide use this stat.
-- A quip can also be a function `(n, ctx) => string` when the joke needs maths.
+- A quip can also be a function `(n, ctx) => string` when the joke needs maths, or `{ text, tags }` so answers can rule it out (no printer quip for someone who unticked the printer).
+- `subject: 'adapter'`: jokes, personas, phrases and genres sharing a subject appear at most twice per wrap.
+- **`since: <version>`: required for every joke added after a release** (see "Random, but shareable"). Bump `CONTENT_VERSION` in `en.js` and give the new jokes `since` with the new number. Otherwise every link shared so far gets reshuffled.
 
-Run `node --test` afterwards. It renders every quip at the edges of its range.
+Run `node --test` afterwards. It renders every quip at the edges of its range and checks that links shared before still replay exactly.
 
 ## Random, but shareable
 
@@ -117,9 +119,22 @@ A wrap is one 32-bit seed, written as a short code in the URL (`#w=k3j9x2`; `?w=
 - each value: `hash(seed, stat.id + ':v')`
 - each quip: `hash(seed, stat.id + ':q')`
 
-**What this means for old links:**
-- Adding jokes to the pool doesn't change existing links, unless a new joke outranks one of the stats a link was showing.
-- Editing or removing a joke that a link shows changes that link's wrap.
+**Content versions keep shared links stable.** Each link carries `&v=<version>`. A link with no `v` dates from the first release and counts as version 1. The generator only draws from items whose `since` is at most that version. So new jokes never reshuffle old links: `tests/fixtures/v1-live-stats.json` pins 400 links from the first release and the tests check every one still shows the same jokes, numbers and quips.
+
+**What still changes an old link:**
+- Editing or removing a joke it shows.
+- Logic fixes that apply to every version, like the subject cap (about 1% of old links got a different persona or phrase).
+
+**The link's parameters:**
+
+| Parameter | Meaning |
+|---|---|
+| `w` | the wrap |
+| `p` | survey answers |
+| `v` | content version |
+| `c` | the summary card's colour: blue, yellow, red, green, pink or paper |
+
+The optional name on the summary card is never part of the link. It stays in the visitor's own tab.
 
 Numbers are always formatted as en-US, so the sender and the recipient see identical text.
 
@@ -140,30 +155,39 @@ The pools live in `wrappedFormats` in [`docs/js/content/en.js`](docs/js/content/
 
 ## Customised wraps (`/custom/`)
 
-The main page is fully random. **`/custom/`** is a "mandatory pre-meeting survey" with five questions. It isn't linked from the main page. It then starts a wrap tailored to the answers:
+The main page is fully random. **`/custom/`** is a "mandatory pre-meeting survey" with up to nine questions. It isn't linked from the main page. It then starts a wrap tailored to the answers:
 
 | Question | What it changes |
 |---|---|
 | Where did you mostly work? (office, hybrid, remote) | Remote drops `office` and `commute` jokes and favours video-call jokes. Office favours office jokes; hybrid favours commute jokes. |
 | How full was your calendar? (a few, a lot, wall-to-wall) | Numbers for `meetings` jokes come from the bottom, middle or top third of their range. Wall-to-wall also makes meeting jokes more likely. |
 | Do you manage people? | Raises the meetings band one step and favours `manager` jokes. |
-| How much did you use AI? (never, sometimes, all day) | "Never" drops `ai` jokes and AI phrases. "Sometimes" and "all day" use the low and high thirds of AI ranges. The "Chance AI could do your job" score lands in the low, middle or high third. |
+| How much did you use AI? (never, sometimes, all day) | "Never" drops `ai` jokes and AI phrases. "Sometimes" and "all day" use the low and high thirds of AI ranges. The "Parts of your job AI can't do" score (25–90%) lands in the high, middle or low third. |
+| Who else attends your calls from home? (nobody, pets, small humans, the full cast). Hybrid and remote only. | Pet, kid and doorbell jokes, or none of them. |
+| How loud is your inbox? (a gentle hum, constant pinging, a slot machine) | Bands the email and chat jokes; "slot machine" makes them more likely. Unlocks pings and window switches (Microsoft: one ping every 2 minutes). |
+| Where does your team live? (down the hall, a few time zones, the sun never sets) | Time-zone jokes, or none. 30% of meetings span time zones (Microsoft). |
+| How long have you been here? (still finding the toilets, I know where things are, I am the documentation) | Newcomer or veteran jokes and personas. Median tenure is 4.1 years (BLS). |
 | Part of your job (checkboxes) | Every unticked item drops its jokes: spreadsheets, slides, slow tool, travel, printer, coffee. |
 
 The answers also make matching personas three times as likely, e.g. ticking spreadsheets favours The VLOOKUP Whisperer.
 
 **How the answers travel:**
-- They're encoded in the link as `&p=`, a 7-character code: version, workplace, meetings, manager, AI, then a two-character bitmask for the checkboxes. A shared tailored link therefore replays exactly, with "Tailored to: …" in the lobby.
+- They're encoded in the link as `&p=`:
+  - **Version 1** (7 characters): workplace, meetings, manager, AI, and a two-character bitmask for the checkboxes.
+  - **Version 2** (11 characters): the same, plus inbox, home, team and tenure. Version-1 codes still work; their newer answers count as "not asked".
+
+  A shared tailored link therefore replays exactly, with "Tailored to: …" in the lobby.
 - The summary slide offers two ways to a new wrap: a fully random one, or a tailored one via the survey. On your own tailored wrap, the survey opens with your previous answers filled in (`custom/#p=…`). Button labels live in `NEXT_WRAP_LABELS` in `docs/js/app.js`.
 - An unknown or broken `p` is ignored, which gives the normal random wrap.
 - Nothing is sent anywhere: the answers only exist in the URL fragment.
 
 **Safety nets:**
 - If the answers rule out so much that fewer than 7 jokes are left, the remaining slots are filled from the excluded ones.
-- Links without `p` are unchanged. `tests/fixtures/golden-wraps.json` pins that.
+- Every unanswered question is marked inline ("Mandatory, unfortunately.") instead of a browser bubble.
 
 **Tags.** Each joke's `tags` decide what the survey acts on. The primary tag goes first, because the first tag with a band picks the band. The tags are:
-- `meetings`, `video`, `office`, `commute`, `manager`, `ai`
+- `meetings`, `video`, `office`, `commute`, `manager`, `ai`, `chat`
+- from the newer questions: `home`, `pets`, `kids`, `timezones`, `newbie`, `veteran`
 - the checkbox items: `spreadsheets`, `slides`, `tool`, `travel`, `printing`, `coffee`
 - `email`
 - `general`, for jokes the survey shouldn't touch

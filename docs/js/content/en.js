@@ -29,6 +29,10 @@
 // "research:" comments record where each range comes from. They aren't shown on
 // the page, so random numbers are never presented as a real survey's findings.
 
+// Content versions keep shared links stable: a link replays the pool it was made with.
+// Items added later carry `since: <version>`; links without `&v=` are version 1.
+export const CONTENT_VERSION = 2;
+
 export const STATS_PER_WRAP = 7;
 export const MAX_PER_TOPIC = 2;
 
@@ -58,6 +62,7 @@ export const stats = [
     id: 'mute-minutes',
     topic: 'calls',
     tags: ['meetings', 'video'],
+    subject: 'mute',
     weight: 2,
     lead: 'You talked for',
     label: 'minutes while accidentally on mute',
@@ -131,7 +136,7 @@ export const stats = [
     // latecomer is 3m42s late (Read.ai via Gigazine); people self-report being late 5% of
     // the time (Rogelberg 2013). With ~7 attendees → each person late 7–14%.
     quips: [
-      "The other {rest}% you were 'just grabbing a coffee'.",
+      { text: "The other {rest}% you were 'just grabbing a coffee'.", tags: ['coffee'] },
       'The other {rest}%, the previous meeting ran over. It always does.',
       "On time, followed by seven minutes of 'let's give people a moment'.",
     ],
@@ -160,6 +165,7 @@ export const stats = [
     id: 'reply-all',
     topic: 'email',
     tags: ['email'],
+    subject: 'reply-all',
     lead: 'You hit reply-all',
     label: ['time', 'times'],
     short: 'reply-alls',
@@ -182,6 +188,7 @@ export const stats = [
     id: 'slides-built',
     topic: 'slides',
     tags: ['slides'],
+    subject: 'deck',
     lead: 'You built',
     label: 'slides',
     short: 'slides built',
@@ -201,6 +208,7 @@ export const stats = [
     id: 'next-slide',
     topic: 'slides',
     tags: ['slides', 'meetings'],
+    subject: 'deck',
     lead: 'You said “Next slide, please”',
     label: ['time', 'times'],
     short: 'times you said “Next slide, please”',
@@ -221,6 +229,7 @@ export const stats = [
     id: 'vlookup-na',
     topic: 'spreadsheets',
     tags: ['spreadsheets'],
+    subject: 'spreadsheet',
     screen: 'spreadsheet',
     formula: '=VLOOKUP(year, life, 2, FALSE)',
     lead: 'Your lookups returned',
@@ -243,6 +252,7 @@ export const stats = [
     id: 'merged-cells',
     topic: 'spreadsheets',
     tags: ['spreadsheets'],
+    subject: 'spreadsheet',
     screen: 'spreadsheet',
     formula: '=MERGE(A1:F1, "regret")',
     lead: 'You merged cells',
@@ -300,6 +310,7 @@ export const stats = [
     id: 'coffee-spilled',
     topic: 'mishaps',
     tags: ['coffee'],
+    subject: 'coffee',
     lead: 'You spilled',
     label: 'ml of coffee and tea at your desk',
     short: 'ml of coffee spilled',
@@ -318,6 +329,7 @@ export const stats = [
     id: 'forgot-charger',
     topic: 'mishaps',
     tags: ['commute'],
+    subject: 'charger',
     lead: 'You forgot your charger',
     label: ['time', 'times'],
     short: 'forgotten chargers',
@@ -335,6 +347,7 @@ export const stats = [
     id: 'adapter-ask',
     topic: 'mishaps',
     tags: ['office', 'meetings'],
+    subject: 'adapter',
     lead: 'You asked around for a USB-C to HDMI adapter',
     label: ['time', 'times'],
     short: 'adapter hunts',
@@ -414,6 +427,7 @@ export const stats = [
     id: 'ai-polite',
     topic: 'ai',
     tags: ['ai'],
+    subject: 'chatbot',
     lead: 'You said “please” and “thank you” to a chatbot',
     label: ['time', 'times'],
     short: 'pleases and thank-yous to a chatbot',
@@ -424,7 +438,7 @@ export const stats = [
     // (TripleTen/Talker 2026); 26% never (YouGov). 3–15 prompts/day × 225 × 10–90%. Estimate.
     quips: [
       "When the robots take over, you're on the nice list.",
-      'More than you said to the printer. That may explain the printer.',
+      { text: 'More than you said to the printer. That may explain the printer.', tags: ['printing'] },
       "Almost one in five polite people say it's in case of an uprising. Smart.",
     ],
   },
@@ -450,6 +464,7 @@ export const stats = [
     id: 'ai-wrong',
     topic: 'ai',
     tags: ['ai'],
+    subject: 'chatbot',
     lead: 'You told an AI “no, that’s wrong”',
     label: ['time', 'times'],
     short: 'times you told an AI “no, that’s wrong”',
@@ -559,6 +574,7 @@ export const stats = [
     id: 'printer-jams',
     topic: 'printing',
     tags: ['printing'],
+    subject: 'printer',
     lead: 'The printer jammed on you',
     label: ['time', 'times'],
     short: 'printer jams',
@@ -577,6 +593,7 @@ export const stats = [
     id: 'double-booked',
     topic: 'calendar',
     tags: ['meetings', 'manager'],
+    subject: 'calendar',
     lead: 'You were double-booked',
     label: ['time', 'times'],
     short: 'double bookings',
@@ -593,6 +610,7 @@ export const stats = [
     id: 'invites-unread',
     topic: 'calendar',
     tags: ['meetings', 'manager'],
+    subject: 'calendar',
     lead: 'You accepted',
     label: 'invites without reading them',
     short: 'invites accepted unread',
@@ -624,7 +642,7 @@ export const stats = [
   {
     id: 'status-green',
     topic: 'chat',
-    tags: ['general'],
+    tags: ['chat'],
     lead: 'Your status dot was green for',
     label: 'of the working day',
     short: 'of the day with a green dot',
@@ -633,14 +651,15 @@ export const stats = [
     format: 'percent',
     // research: 63% keep their status active even when not working (Slack 2023); calendar meetings show you as busy (~18 h/week). Estimate.
     quips: [
-      'The other {rest}% you made coffee and felt guilty.',
+      { text: 'The other {rest}% you made coffee and felt guilty.', tags: ['coffee'] },
       'Nobody knows what you did. But the dot was green.',
     ],
   },
   {
     id: 'quick-question',
     topic: 'chat',
-    tags: ['general'],
+    tags: ['chat'],
+    subject: 'quick-question',
     lead: 'You typed “quick question?”',
     label: ['time', 'times'],
     short: 'times you typed “quick question?”',
@@ -655,6 +674,7 @@ export const stats = [
     id: 'fridge-days',
     topic: 'kitchen',
     tags: ['office'],
+    subject: 'fridge',
     lead: 'Your lunch lived in the office fridge for',
     label: 'days',
     short: 'days your lunch lived in the fridge',
@@ -671,6 +691,7 @@ export const stats = [
     id: 'ooo-replies',
     topic: 'ooo',
     tags: ['email'],
+    subject: 'ooo',
     lead: 'You received',
     label: 'out-of-office replies',
     short: 'out-of-office replies',
@@ -747,6 +768,7 @@ export const stats = [
     id: 'it-tickets',
     topic: 'it',
     tags: ['general'],
+    subject: 'ticket',
     lead: 'You opened',
     label: 'IT tickets',
     short: 'IT tickets',
@@ -827,6 +849,7 @@ export const stats = [
     id: 'meeting-padding',
     topic: 'calendar',
     tags: ['meetings', 'manager'],
+    subject: 'calendar',
     lead: 'You booked 30-minute meetings for 10 minutes of content',
     label: ['time', 'times'],
     short: 'padded meetings',
@@ -893,6 +916,7 @@ export const stats = [
     id: 'focus-moved',
     topic: 'calendar',
     tags: ['meetings', 'manager'],
+    subject: 'calendar',
     lead: 'You moved your “Focus time” block',
     label: ['time', 'times'],
     short: '“Focus time” blocks moved',
@@ -974,7 +998,7 @@ export const stats = [
   {
     id: 'typing-vanished',
     topic: 'chat',
-    tags: ['general'],
+    tags: ['chat'],
     lead: 'The “is typing…” bubble appeared and vanished',
     label: ['time', 'times'],
     short: 'vanished “is typing…” bubbles',
@@ -984,6 +1008,142 @@ export const stats = [
     x: { fractionOf: [0.2, 0.6] },
     // research: 153 chat messages per weekday (Microsoft WTI 2025); a third of started Facebook posts were never posted (Das & Kramer 2013). 20 incoming/day × 0.7% → 120 × 3%, × 225. Estimate, log-scale.
     quips: ['Whatever it was, it was a lot.', "{x:time|times} the message finally arrived. It said 'ok'."],
+  },
+
+  // ── Round 3: jokes for the inbox, co-star, team and tenure questions ───────
+  {
+    id: 'pinged',
+    since: 2,
+    topic: 'notifications',
+    tags: ['chat', 'email'],
+    lead: 'You got pinged',
+    label: ['time', 'times'],
+    short: 'times you got pinged',
+    min: 20000,
+    max: 90000,
+    // research: 275 interruptions a day, one every 2 minutes in core hours; 117 emails and 153 chat messages
+    // received a day (Microsoft Work Trend Index 2025). 275 × ~230 workdays ≈ 63,000; spread estimated.
+    quips: ['That is one every two minutes. You finished this sentence between two of them.', 'Your notification sound now plays in your dreams.'],
+  },
+  {
+    id: 'window-switches',
+    since: 2,
+    topic: 'notifications',
+    tags: ['chat'],
+    lead: 'You switched windows',
+    label: ['time', 'times'],
+    short: 'times you switched windows',
+    min: 150000,
+    max: 400000,
+    // research: ~1,200 app and window toggles a day (HBR 2022; seen in a search snippet). × ~230 workdays ≈ 276,000; spread estimated.
+    quips: ['Mostly to check whether the other window had changed.', 'Neither window was the one you needed.'],
+  },
+  {
+    id: 'just-seeing-this',
+    since: 2,
+    topic: 'chat',
+    tags: ['chat'],
+    lead: 'You typed “sorry, just seeing this”',
+    label: ['time', 'times'],
+    short: 'times you typed “sorry, just seeing this”',
+    min: 40,
+    max: 300,
+    // research: estimate (no direct data).
+    quips: ['You had seen it.', 'You had seen it twice. Once on your phone, in the queue for coffee.'],
+  },
+  {
+    id: 'pet-cameo',
+    since: 2,
+    topic: 'home',
+    tags: ['home', 'pets', 'video'],
+    lead: 'Your pet joined',
+    label: ['call uninvited', 'calls uninvited'],
+    short: 'uninvited pet cameos',
+    min: 20,
+    max: 150,
+    // research: pets caused 47% of video-call disruptions among 500 remote workers (FinanceBuzz 2020);
+    // 53% of US households own a dog, 39% a cat (APPA 2025, search snippet). Count estimated.
+    quips: ['It contributed more than two of the attendees.', 'It got more reactions than your slides.'],
+  },
+  {
+    id: 'doorbell',
+    since: 2,
+    topic: 'home',
+    tags: ['home', 'video'],
+    lead: 'The doorbell rang during',
+    label: ['call', 'calls'],
+    short: 'doorbell interruptions',
+    min: 10,
+    max: 90,
+    // research: deliveries caused 39% of video-call disruptions (FinanceBuzz 2020). Count estimated.
+    quips: ['Always while you were presenting.', "The parcel was for your neighbour."],
+  },
+  {
+    id: 'small-colleague',
+    since: 2,
+    topic: 'home',
+    tags: ['home', 'kids', 'video'],
+    lead: 'A small colleague interrupted',
+    label: ['meeting', 'meetings'],
+    short: 'interruptions by a small colleague',
+    min: 15,
+    max: 200,
+    // research: children caused 21% of video-call disruptions (FinanceBuzz 2020). Count estimated.
+    quips: ['Their agenda was snacks. It was the clearest agenda all year.', 'They asked the question everyone else was thinking.'],
+  },
+  {
+    id: 'timezone-maths',
+    since: 2,
+    topic: 'timezones',
+    tags: ['timezones'],
+    lead: 'You did time-zone maths',
+    label: ['time', 'times'],
+    short: 'rounds of time-zone maths',
+    min: 100,
+    max: 900,
+    x: { fractionOf: [0.05, 0.2] },
+    // research: 30% of meetings span multiple time zones, up 8 points since 2021 (Microsoft Work Trend Index 2025). Count estimated.
+    quips: ['You were off by an hour {x:time|times}.', "'Is that your time or my time?' Neither, it turned out."],
+  },
+  {
+    id: 'odd-hours-calls',
+    since: 2,
+    topic: 'timezones',
+    tags: ['timezones', 'video'],
+    lead: 'You joined',
+    label: ['call before breakfast or after dinner', 'calls before breakfast or after dinner'],
+    short: 'calls at odd hours',
+    min: 10,
+    max: 120,
+    // research: meetings after 8 p.m. up 16% year on year (Microsoft Work Trend Index 2025). Count estimated.
+    quips: ["'Good morning, good evening, wherever you are.' You, every time.", 'Your camera has seen you in pyjamas. It will never tell.'],
+  },
+  {
+    id: 'where-do-i-find',
+    since: 2,
+    topic: 'tenure',
+    tags: ['newbie'],
+    lead: 'You asked “where do I find…”',
+    label: ['time', 'times'],
+    short: 'times you asked “where do I find…”',
+    min: 60,
+    max: 500,
+    // research: 20.6% of US workers have a year or less with their employer (BLS, Jan 2026). Count estimated.
+    quips: ['The answer was a link to a page last edited in 2019.', "Everyone said 'good question'. Nobody knew."],
+  },
+  {
+    id: 'we-tried-that',
+    since: 2,
+    topic: 'tenure',
+    tags: ['veteran'],
+    lead: 'You said “we tried that in…”',
+    label: ['time', 'times'],
+    short: 'times you said “we tried that in…”',
+    min: 20,
+    max: 150,
+    x: { fractionOf: [0.4, 0.9] },
+    // research: median tenure 4.1 years; about 30% of workers aged 25+ have 10+ years with their employer (BLS, Jan 2026). Count estimated.
+    quips: ['You were right {x:time|times}.', 'Nobody remembers 2019 like you do.'],
   },
 ];
 
@@ -1000,20 +1160,23 @@ export const wrappedFormats = {
 
   // "Your top work genres": three of these.
   genres: [
-    { name: 'Calendar Tetris', tags: ['meetings'] },
+    { name: 'Calendar Tetris', tags: ['meetings'], subject: 'calendar' },
     { name: 'Passive-aggressive email', tags: ['email'] },
-    { name: 'Spreadsheet noir', tags: ['spreadsheets'] },
-    { name: 'Reply-all drama', tags: ['email'] },
+    { name: 'Spreadsheet noir', tags: ['spreadsheets'], subject: 'spreadsheet' },
+    { name: 'Reply-all drama', tags: ['email'], subject: 'reply-all' },
     { name: 'Lo-fi beats to ignore notifications to' },
-    { name: 'Deck-core', tags: ['slides'] },
+    { name: 'Deck-core', tags: ['slides'], subject: 'deck' },
     { name: 'Hybrid limbo', tags: ['commute'] },
     { name: 'Prompt engineering (amateur)', tags: ['ai'] },
     { name: 'Hot-desk shuffle', tags: ['office'] },
     { name: 'Camera-off ambient', tags: ['video'] },
     { name: 'Post-lunch slump wave' },
-    { name: 'Hold music for the IT hotline', tags: ['tool'] },
+    { name: 'Hold music for the IT hotline', tags: ['tool'], subject: 'ticket' },
     { name: 'Expense-report blues', tags: ['travel'] },
     { name: 'Circle-back classics' },
+    { name: 'Notification jazz', tags: ['chat'], since: 2 },
+    { name: 'Timezone trance', tags: ['timezones'], since: 2 },
+    { name: 'Doorbell disco', tags: ['home'], since: 2 },
   ],
 
   // "Your top collaborator". {coworker} is a participant from the call; n and x are drawn per wrap.
@@ -1070,10 +1233,10 @@ export const wrappedFormats = {
 // Pool for "Your top 5 phrases of 2026".
 export const phrases = [
   "Let's circle back",
-  { text: 'Does anyone have a USB-C adapter?', tags: ['office'] },
-  { text: 'Has anyone seen my charger?', tags: ['commute'] },
-  { text: "I'll send the deck after", tags: ['slides'] },
-  'Sorry, you were on mute',
+  { text: 'Does anyone have a USB-C adapter?', tags: ['office'], subject: 'adapter' },
+  { text: 'Has anyone seen my charger?', tags: ['commute'], subject: 'charger' },
+  { text: "I'll send the deck after", tags: ['slides'], subject: 'deck' },
+  { text: 'Sorry, you were on mute', subject: 'mute' },
   { text: 'Let me just ask the AI', tags: ['ai'] },
   { text: 'Is this AI-generated?', tags: ['ai'] },
   { text: 'Can we put AI on this?', tags: ['ai'] },
@@ -1082,27 +1245,31 @@ export const phrases = [
   'Sorry, go ahead. No, you go.',
   'Is that an old hand?',
   'Can you put that in the chat?',
-  'Have you opened a ticket?',
+  { text: 'Have you opened a ticket?', subject: 'ticket' },
   { text: 'Whose mug is this?', tags: ['office'] },
-  { text: 'Is the printer working for anyone?', tags: ['printing'] },
+  { text: 'Is the printer working for anyone?', tags: ['printing'], subject: 'printer' },
   { text: 'Who has the room after us?', tags: ['office'] },
   { text: "Let's ask the chatbot, then check it", tags: ['ai'] },
 ];
 
 export const personas = [
-  { name: 'The Adapter Hoarder', description: 'Three USB-C adapters in your bag. None of them the right one.', tags: ['office'] },
-  { name: 'The VLOOKUP Whisperer', description: 'Spreadsheets fear you. #N/A fears you more.', tags: ['spreadsheets'] },
-  { name: 'The Coffee Casualty', description: 'Your keyboard has had more coffee than you have.', tags: ['coffee'] },
-  { name: 'The Deck Architect', description: 'You think in slides. Your shopping list has a title slide.', tags: ['slides'] },
-  { name: 'The Reply-All Renegade', description: "Your emails reach everyone. Especially the ones they shouldn't.", tags: ['email'] },
+  { name: 'The Adapter Hoarder', description: 'Three USB-C adapters in your bag. None of them the right one.', tags: ['office'], subject: 'adapter' },
+  { name: 'The VLOOKUP Whisperer', description: 'Spreadsheets fear you. #N/A fears you more.', tags: ['spreadsheets'], subject: 'spreadsheet' },
+  { name: 'The Coffee Casualty', description: 'Your keyboard has had more coffee than you have.', tags: ['coffee'], subject: 'coffee' },
+  { name: 'The Deck Architect', description: 'You think in slides. Your shopping list has a title slide.', tags: ['slides'], subject: 'deck' },
+  { name: 'The Reply-All Renegade', description: "Your emails reach everyone. Especially the ones they shouldn't.", tags: ['email'], subject: 'reply-all' },
   { name: 'The Prompt Whisperer', description: 'You can get anything out of an AI. Except a straight answer.', tags: ['ai'] },
   { name: 'The Human in the Loop', description: "The AI does the work. You're the loop.", tags: ['ai'] },
-  { name: 'The Calendar Tetris Champion', description: 'Fits nine meetings into eight hours and still gets double-booked.', tags: ['meetings'] },
+  { name: 'The Calendar Tetris Champion', description: 'Fits nine meetings into eight hours and still gets double-booked.', tags: ['meetings'], subject: 'calendar' },
   { name: 'The Hot-Desk Nomad', description: 'No desk, three favourite sockets, and a rucksack that is technically an office.', tags: ['office'] },
-  { name: 'The Ticket Whisperer', description: 'Knows the exact words that make IT answer the same day.', tags: ['tool'] },
-  { name: 'The Out-of-Office Poet', description: 'Limited access to email. Unlimited access to a sun lounger.', tags: ['email'] },
-  { name: 'The Fridge Archaeologist', description: "Knows what's at the back of the fridge, and since when.", tags: ['office'] },
+  { name: 'The Ticket Whisperer', description: 'Knows the exact words that make IT answer the same day.', tags: ['tool'], subject: 'ticket' },
+  { name: 'The Out-of-Office Poet', description: 'Limited access to email. Unlimited access to a sun lounger.', tags: ['email'], subject: 'ooo' },
+  { name: 'The Fridge Archaeologist', description: "Knows what's at the back of the fridge, and since when.", tags: ['office'], subject: 'fridge' },
   { name: 'The AI Supervisor', description: "You don't do the work. You check the work the AI did. Management at last.", tags: ['ai', 'manager'] },
+  { name: 'The Time-Zone Juggler', description: 'You know what time it is in four cities, and none of them is yours.', tags: ['timezones'], since: 2 },
+  { name: 'The Pet Co-Host', description: 'Your cat has more camera time than your manager.', tags: ['pets'], since: 2 },
+  { name: 'The Institutional Memory', description: 'You remember why every workaround exists. Nobody asks.', tags: ['veteran'], since: 2 },
+  { name: 'The Eager Newcomer', description: "You still read the onboarding docs. Someone should tell you they're out of date.", tags: ['newbie'], since: 2 },
 ];
 
 export const titleParts = {
@@ -1181,7 +1348,7 @@ export const replaceability = {
   max: 75,
   quips: [
     "It can write your emails. It doesn't know Thursday is cake day.",
-    'The AI has never fixed the printer with a stern look. You have.',
+    { text: 'The AI has never fixed the printer with a stern look. You have.', tags: ['printing'] },
     'Nobody asks the chatbot about its weekend. They ask you.',
     'It can summarise the meeting. You made it bearable.',
     "The AI doesn't know who to actually ask. You do. That's the job.",

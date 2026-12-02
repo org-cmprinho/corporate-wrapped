@@ -19,45 +19,90 @@
 </head>
 <body>
   <main class="survey-page">
-    <form class="survey" id="survey">
+    <form class="survey" id="survey" novalidate>
       <header class="survey-head">
         <h1 class="survey-title">Mandatory pre-meeting survey</h1>
         <p class="survey-intro">Takes 2 minutes. Took everyone else 9. Your answers decide which jokes you get and how big your numbers are.</p>
       </header>
 
-      <fieldset class="question">
+      <fieldset class="question" data-required>
         <legend>Where did you mostly work in 2026?</legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="workplace" value="office" required><span>In the office</span></label>
+          <label class="choice"><input type="radio" name="workplace" value="office"><span>In the office</span></label>
           <label class="choice"><input type="radio" name="workplace" value="hybrid"><span>Hybrid</span></label>
           <label class="choice"><input type="radio" name="workplace" value="remote"><span>Remote</span></label>
         </div>
+        <p class="question-error" aria-live="polite"></p>
       </fieldset>
 
-      <fieldset class="question">
+      <fieldset class="question" data-required id="q-home" hidden>
+        <legend>Who else attends your calls from home?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="home" value="nobody" disabled><span>Nobody, thankfully</span></label>
+          <label class="choice"><input type="radio" name="home" value="pets" disabled><span>Pets</span></label>
+          <label class="choice"><input type="radio" name="home" value="kids" disabled><span>Small humans</span></label>
+          <label class="choice"><input type="radio" name="home" value="cast" disabled><span>The full cast</span></label>
+        </div>
+        <p class="question-error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="question" data-required>
         <legend>How full was your calendar?</legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="meetings" value="few" required><span>A few meetings a week</span></label>
+          <label class="choice"><input type="radio" name="meetings" value="few"><span>A few meetings a week</span></label>
           <label class="choice"><input type="radio" name="meetings" value="lots"><span>A lot of meetings</span></label>
           <label class="choice"><input type="radio" name="meetings" value="wall"><span>Wall-to-wall, back-to-back</span></label>
         </div>
+        <p class="question-error" aria-live="polite"></p>
       </fieldset>
 
-      <fieldset class="question">
+      <fieldset class="question" data-required>
         <legend>Do you manage people?</legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="manager" value="yes" required><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="manager" value="yes"><span>Yes</span></label>
           <label class="choice"><input type="radio" name="manager" value="no"><span>No</span></label>
         </div>
+        <p class="question-error" aria-live="polite"></p>
       </fieldset>
 
-      <fieldset class="question">
+      <fieldset class="question" data-required>
         <legend>How much did you use AI at work?</legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="ai" value="never" required><span>Never</span></label>
+          <label class="choice"><input type="radio" name="ai" value="never"><span>Never</span></label>
           <label class="choice"><input type="radio" name="ai" value="some"><span>Sometimes</span></label>
           <label class="choice"><input type="radio" name="ai" value="heavy"><span>All day, every day</span></label>
         </div>
+        <p class="question-error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="question" data-required>
+        <legend>How loud is your inbox?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="inbox" value="hum"><span>A gentle hum</span></label>
+          <label class="choice"><input type="radio" name="inbox" value="pinging"><span>Constant pinging</span></label>
+          <label class="choice"><input type="radio" name="inbox" value="slot"><span>A slot machine</span></label>
+        </div>
+        <p class="question-error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="question" data-required>
+        <legend>Where does your team live?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="team" value="hall"><span>Down the hall</span></label>
+          <label class="choice"><input type="radio" name="team" value="zones"><span>A few time zones away</span></label>
+          <label class="choice"><input type="radio" name="team" value="sun"><span>The sun never sets on it</span></label>
+        </div>
+        <p class="question-error" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="question" data-required>
+        <legend>How long have you been here?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="tenure" value="new"><span>Still finding the toilets</span></label>
+          <label class="choice"><input type="radio" name="tenure" value="settled"><span>I know where things are</span></label>
+          <label class="choice"><input type="radio" name="tenure" value="documentation"><span>I am the documentation</span></label>
+        </div>
+        <p class="question-error" aria-live="polite"></p>
       </fieldset>
 
       <fieldset class="question">

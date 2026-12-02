@@ -27,21 +27,35 @@
   <!-- Pre-join screen -->
   <main class="lobby" id="lobby">
     <div class="lobby-inner">
-      <figure class="preview">
-        <div class="preview-video" id="preview-video">
-          <span class="preview-label">Camera off. Background on.</span>
-        </div>
-        <figcaption class="credits" id="lobby-credits"></figcaption>
-      </figure>
-
+      <!-- The join column comes first in the DOM, so Join is the first Tab stop; CSS puts the preview on the left. -->
       <div class="join">
         <h1 class="join-title">Corporate Wrapped 2026</h1>
         <p class="join-lede" id="lobby-lede">Your year at the office, presented in one meeting that could have been an email.</p>
         <p class="join-tailored" id="lobby-tailored" hidden></p>
         <p class="join-meta" id="lobby-meta"></p>
         <button class="btn btn-primary" id="join" type="button">Join and see my 2026</button>
+        <p class="skip-own" id="skip-own" hidden>Or skip theirs: <button class="link-button" id="skip-random" type="button">Surprise me</button> or <a href="custom/">Make it about me</a></p>
         <p class="fineprint">Every number is randomly generated. The ranges come from real surveys. Your numbers don’t.</p>
       </div>
+
+      <figure class="preview">
+        <div class="preview-video" id="preview-video">
+          <span class="preview-you" aria-hidden="true">You</span>
+          <span class="preview-label" id="preview-label">Camera off. Background on.</span>
+        </div>
+        <div class="device-toggles">
+          <button class="tool" id="lobby-mic" type="button" aria-pressed="false">
+            <svg class="icon icon-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <svg class="icon icon-mic-off" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></svg>
+            <span id="lobby-mic-label">Mic on</span>
+          </button>
+          <button class="tool" id="lobby-cam" type="button" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>
+            <span>Virtual background</span>
+          </button>
+        </div>
+        <figcaption class="credits" id="lobby-credits"></figcaption>
+      </figure>
     </div>
   </main>
 
@@ -49,18 +63,23 @@
   <div class="call" id="call" hidden>
     <header class="call-bar">
       <span class="call-title" id="meeting-title"></span>
+      <p class="mute-pill" id="mute-pill" role="status"></p>
+      <details class="call-credits">
+        <summary>Photo credits</summary>
+        <p class="credits" id="call-credits"></p>
+      </details>
       <span class="call-clock" aria-hidden="true"><span class="rec-dot"></span><span id="timer">00:00:00</span></span>
     </header>
 
     <div class="call-body">
       <section class="stage" aria-label="Shared screen">
-        <div class="screen" id="screen" tabindex="-1" aria-live="polite"></div>
+        <div class="screen" id="screen" tabindex="-1" role="region" aria-label="Shared slide" aria-live="polite"></div>
         <p class="presenting" aria-hidden="true">You are presenting</p>
       </section>
       <ul class="tiles" id="tiles" aria-label="Participants"></ul>
     </div>
 
-    <p class="credits call-credits" id="call-credits"></p>
+    <div class="summary-actions" id="summary-actions" hidden></div>
 
     <nav class="toolbar" aria-label="Call controls">
       <button class="tool" id="mic" type="button" aria-pressed="false">
@@ -81,8 +100,6 @@
         <span class="tool-label">Leave</span>
       </button>
     </nav>
-
-    <p class="mute-pill" id="mute-pill" role="status"></p>
   </div>
 
   <dialog class="leave-dialog" id="leave-dialog" aria-labelledby="leave-question">

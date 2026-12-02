@@ -29,7 +29,8 @@ test('encodeProfile and decodeProfile round-trip every combination', () => {
   for (const answers of allAnswers()) {
     const code = encodeProfile(answers);
     assert.match(code, /^1[0-9a-z]{6}$/);
-    assert.deepEqual(decodeProfile(code), answers);
+    // v1 answers predate the four round-3 questions: those come back as null (no effect).
+    assert.deepEqual(decodeProfile(code), { ...answers, inbox: null, home: null, team: null, tenure: null });
     count++;
   }
   assert.equal(count, 3 * 3 * 2 * 3 * 64);
