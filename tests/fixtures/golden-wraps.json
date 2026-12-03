@@ -2,7 +2,7 @@
  "1": {
   "seed": 1,
   "code": "1",
-  "version": 3,
+  "version": 4,
   "meetingTitle": "Fwd: Re: Catch-up (moved again)",
   "timerStart": 2579,
   "themeOffset": 1,
@@ -22,6 +22,51 @@
     "quip": "It has been hanging there since Q1.",
     "citation": null,
     "badge": "of low-hanging-fruit spotters",
+    "grid": null
+   },
+   {
+    "id": "room-ghost-bookings",
+    "topic": "room-booking",
+    "screen": "deck",
+    "formula": null,
+    "value": 14,
+    "display": "14",
+    "lead": "You booked a meeting room and never turned up",
+    "label": "times",
+    "short": "ghost room bookings",
+    "quip": "The meeting moved to a video call. The room was never told.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "update-snooze",
+    "topic": "it",
+    "screen": "deck",
+    "formula": null,
+    "value": 146,
+    "display": "146",
+    "lead": "You clicked “Remind me later” on updates",
+    "label": "times",
+    "short": "update snoozes",
+    "quip": "It promised a few minutes. It took the rest of your morning.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "dock-coaxing",
+    "topic": "devices",
+    "screen": "deck",
+    "formula": null,
+    "value": 362,
+    "display": "362",
+    "lead": "You spent",
+    "label": "minutes persuading a docking station to notice your laptop",
+    "short": "minutes coaxing a dock",
+    "quip": "It worked the moment someone from IT walked past. They didn’t even touch it.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -55,113 +100,25 @@
     "grid": null
    },
    {
-    "id": "odd-hours-calls",
-    "topic": "timezones",
+    "id": "self-review-recycled",
+    "topic": "performance-review",
     "screen": "deck",
     "formula": null,
-    "value": 107,
-    "display": "107",
-    "lead": "You joined",
-    "label": "calls before breakfast or after dinner",
-    "short": "calls at odd hours",
-    "quip": "Your camera has seen you in pyjamas. It will never tell.",
+    "value": 30.2,
+    "display": "30.2%",
+    "lead": "Your self-assessment was",
+    "label": "copied from last year’s",
+    "short": "recycled from last year",
+    "quip": "The hardest part was changing the year.",
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "desk-laps",
-    "topic": "hotdesk",
-    "screen": "deck",
-    "formula": null,
-    "value": 47,
-    "display": "47",
-    "lead": "You walked",
-    "label": "laps of the office looking for a free desk",
-    "short": "laps hunting for a desk",
-    "quip": "The booking tool said plenty were free. The booking tool has never been to the office.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "keep-it-brief",
-    "topic": "buzzwords",
-    "screen": "deck",
-    "formula": null,
-    "value": 122,
-    "display": "122",
-    "lead": "You said “I’ll keep it brief”",
-    "label": "times",
-    "short": "times you promised to keep it brief",
-    "quip": "2 times it was brief. Statistically, a miracle.",
-    "citation": null,
-    "badge": "of people who did not keep it brief",
-    "grid": null
-   },
-   {
-    "id": "vlookup-na",
-    "topic": "spreadsheets",
-    "screen": "spreadsheet",
-    "formula": "=VLOOKUP(year, life, 2, FALSE)",
-    "value": 147,
-    "display": "147",
-    "lead": "Your lookups returned",
-    "label": "#N/A errors",
-    "short": "#N/A errors",
-    "quip": "You fixed 15 by typing the number in by hand. We saw nothing.",
-    "citation": null,
-    "badge": "of #N/A collectors",
-    "grid": [
-     [
-      "#REF!",
-      "#DIV/0!",
-      "87,748",
-      "74,854",
-      "75,490"
-     ],
-     [
-      "18,679",
-      "57,615",
-      "46,301",
-      "80,203",
-      "#REF!"
-     ],
-     [
-      "23,221",
-      "51,040",
-      "30,789",
-      "20,891",
-      "60,187"
-     ],
-     [
-      "#REF!",
-      "#DIV/0!",
-      "46,343",
-      "9,917",
-      "7,166"
-     ],
-     [
-      "58,427",
-      "2,354",
-      "29,622",
-      "88,849",
-      "76,493"
-     ],
-     [
-      "23,651",
-      "13,044",
-      "37,262",
-      "33,919",
-      "81,993"
-     ]
-    ]
    }
   ],
   "summaryStatIds": [
-   "hotel-nights",
-   "odd-hours-calls",
-   "keep-it-brief"
+   "low-hanging-fruit",
+   "update-snooze",
+   "hotel-nights"
   ],
   "wrappedSlides": [
    {
@@ -208,8 +165,8 @@
    }
   ],
   "persona": {
-   "name": "The Fridge Archaeologist",
-   "description": "Knows what’s at the back of the fridge, and since when."
+   "name": "The Glass Knocker",
+   "description": "Taps the glass at one minute past. Smiles. Taps again at two past."
   },
   "participants": [
    {
@@ -265,13 +222,28 @@
  "4242": {
   "seed": 4242,
   "code": "39u",
-  "version": 3,
+  "version": 4,
   "meetingTitle": "Retro of the retro",
   "timerStart": 7076,
   "themeOffset": 3,
   "jobTitle": "Honorary Owner of AI Transformation",
   "tool": "Intranetopia Next (old)",
   "stats": [
+   {
+    "id": "untitled-docs",
+    "topic": "filenames",
+    "screen": "deck",
+    "formula": null,
+    "value": 54,
+    "display": "54",
+    "lead": "You left",
+    "label": "documents called “Untitled”",
+    "short": "untitled documents",
+    "quip": "One of them is the only copy of something important. Nobody knows which.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
    {
     "id": "coffee-spilled",
     "topic": "mishaps",
@@ -285,6 +257,51 @@
     "quip": "Your notebook absorbed the rest and is now a coaster.",
     "citation": null,
     "badge": "of desk-based coffee spillers",
+    "grid": null
+   },
+   {
+    "id": "lonely-hi",
+    "topic": "chat-habits",
+    "screen": "deck",
+    "formula": null,
+    "value": 131,
+    "display": "131",
+    "lead": "You got a bare “Hi” and waited for the rest",
+    "label": "times",
+    "short": "lonely hellos",
+    "quip": "You replied ‘Hi!’ and the standoff began.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "done-by-friday",
+    "topic": "estimates",
+    "screen": "deck",
+    "formula": null,
+    "value": 32,
+    "display": "32",
+    "lead": "“Should be done by Friday,” you said",
+    "label": "times",
+    "short": "“done by Friday” promises",
+    "quip": "6 times it was the Friday you meant.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "on-track-reports",
+    "topic": "status-report",
+    "screen": "deck",
+    "formula": null,
+    "value": 81.5,
+    "display": "81.5%",
+    "lead": "Your project was “on track” in",
+    "label": "of your status reports",
+    "short": "status reports marked “on track”",
+    "quip": "The other 18.5% it was amber. Then the deadline moved and it was green again.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -359,81 +376,21 @@
       "#REF!"
      ]
     ]
-   },
-   {
-    "id": "doorbell",
-    "topic": "home",
-    "screen": "deck",
-    "formula": null,
-    "value": 23,
-    "display": "23",
-    "lead": "The doorbell rang during",
-    "label": "calls",
-    "short": "doorbell interruptions",
-    "quip": "Always while you were presenting.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "thrilled-to-announce",
-    "topic": "linkedin",
-    "screen": "deck",
-    "formula": null,
-    "value": 17,
-    "display": "17",
-    "lead": "You posted “Thrilled to announce”",
-    "label": "times",
-    "short": "“Thrilled to announce” posts",
-    "quip": "9 of them were about other people’s news.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "meeting-minutes",
-    "topic": "calls",
-    "screen": "deck",
-    "formula": null,
-    "value": 12768,
-    "display": "12,768",
-    "lead": "You spent",
-    "label": "minutes in meetings",
-    "short": "minutes in meetings",
-    "quip": "That’s 9 full days, and the action item was ‘schedule a follow-up’.",
-    "citation": null,
-    "badge": "of meeting attendees on Earth",
-    "grid": null
-   },
-   {
-    "id": "printer-walks",
-    "topic": "printer-trips",
-    "screen": "deck",
-    "formula": null,
-    "value": 8,
-    "display": "8",
-    "lead": "You walked to the printer and found nothing there",
-    "label": "times",
-    "short": "empty-handed printer trips",
-    "quip": "It went to the printer on the third floor. It always does.",
-    "citation": null,
-    "badge": null,
-    "grid": null
    }
   ],
   "summaryStatIds": [
+   "untitled-docs",
    "ai-polite",
-   "file-locked",
-   "thrilled-to-announce"
+   "file-locked"
   ],
   "wrappedSlides": [
    {
     "kind": "top-percent",
-    "statId": "meeting-minutes",
+    "statId": "ai-polite",
     "percent": 2.9,
     "display": "2.9%",
     "lead": "You’re in the top",
-    "label": "of meeting attendees on Earth"
+    "label": "of people who are polite to chatbots"
    },
    {
     "kind": "on-repeat",
@@ -474,8 +431,8 @@
    }
   ],
   "persona": {
-   "name": "The Gate-Change Sprinter",
-   "description": "You know your seat, your platform and the only working socket in the terminal."
+   "name": "The Phish Reporter",
+   "description": "Trusts no email, reports every link, and is right about a third of the time."
   },
   "participants": [
    {
@@ -531,13 +488,28 @@
  "123456789": {
   "seed": 123456789,
   "code": "21i3v9",
-  "version": 3,
+  "version": 4,
   "meetingTitle": "Retro of the retro",
   "timerStart": 7346,
   "themeOffset": 3,
   "jobTitle": "Regional Ambassador of Prompt Operations",
   "tool": "LeaveMate Pro",
   "stats": [
+   {
+    "id": "chair-minutes",
+    "topic": "desk",
+    "screen": "deck",
+    "formula": null,
+    "value": 50565,
+    "display": "50,565",
+    "lead": "Your chair held you for",
+    "label": "minutes",
+    "short": "minutes in the chair",
+    "quip": "You stood up for coffee, lunch and the fire drill, in that order of urgency.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
    {
     "id": "pet-cameo",
     "topic": "home",
@@ -581,6 +553,21 @@
     "quip": "Almost one in five polite people say it’s in case of an uprising. Smart.",
     "citation": null,
     "badge": "of people who are polite to chatbots",
+    "grid": null
+   },
+   {
+    "id": "auto-dates",
+    "topic": "spreadsheets",
+    "screen": "deck",
+    "formula": null,
+    "value": 65,
+    "display": "65",
+    "lead": "The spreadsheet turned",
+    "label": "of your numbers and codes into dates",
+    "short": "codes turned into dates",
+    "quip": "You typed it again. It became a date again. Neither of you backed down.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -642,55 +629,25 @@
     ]
    },
    {
-    "id": "doorbell",
-    "topic": "home",
+    "id": "deep-dives",
+    "topic": "buzzwords",
     "screen": "deck",
     "formula": null,
-    "value": 75,
-    "display": "75",
-    "lead": "The doorbell rang during",
-    "label": "calls",
-    "short": "doorbell interruptions",
-    "quip": "The parcel was for your neighbour.",
+    "value": 4,
+    "display": "4",
+    "lead": "You were invited to",
+    "label": "“deep dives”",
+    "short": "deep dives",
+    "quip": "Nobody brought goggles. Nobody needed them.",
     "citation": null,
     "badge": null,
-    "grid": null
-   },
-   {
-    "id": "typing-vanished",
-    "topic": "chat",
-    "screen": "deck",
-    "formula": null,
-    "value": 36,
-    "display": "36",
-    "lead": "The “is typing…” bubble appeared and vanished",
-    "label": "times",
-    "short": "vanished “is typing…” bubbles",
-    "quip": "10 times the message finally arrived. It said ‘ok’.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "printer-jams",
-    "topic": "printing",
-    "screen": "deck",
-    "formula": null,
-    "value": 22,
-    "display": "22",
-    "lead": "The printer jammed on you",
-    "label": "times",
-    "short": "printer jams",
-    "quip": "Is the printer working for anyone? No. No, it is not.",
-    "citation": null,
-    "badge": "of printer victims",
     "grid": null
    }
   ],
   "summaryStatIds": [
    "pet-cameo",
    "sorry-late-reply",
-   "doorbell"
+   "auto-dates"
   ],
   "wrappedSlides": [
    {
@@ -744,8 +701,8 @@
    }
   ],
   "persona": {
-   "name": "The Deck Architect",
-   "description": "You think in slides. Your shopping list has a title slide."
+   "name": "The Em Dash Exile",
+   "description": "You loved em dashes first. Now you delete them so nobody thinks you’re a bot."
   },
   "participants": [
    {
@@ -801,7 +758,7 @@
  "2654435761": {
   "seed": 2654435761,
   "code": "17wdrqp",
-  "version": 3,
+  "version": 4,
   "meetingTitle": "Alignment on the alignment",
   "timerStart": 5044,
   "themeOffset": 3,
@@ -819,6 +776,36 @@
     "label": "loads of laundry between calls",
     "short": "loads of laundry between calls",
     "quip": "The spin cycle joined 15 of the calls.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "skip-this-slide",
+    "topic": "presenting",
+    "screen": "deck",
+    "formula": null,
+    "value": 12,
+    "display": "12",
+    "lead": "You said “I’ll just skip this slide”",
+    "label": "times",
+    "short": "slides skipped live",
+    "quip": "Someone asked about it in the Q&A. Someone always does.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "silent-headphones",
+    "topic": "headphones",
+    "screen": "deck",
+    "formula": null,
+    "value": 27,
+    "display": "27",
+    "lead": "You put on headphones with nothing playing",
+    "label": "times",
+    "short": "silent headphone sessions",
+    "quip": "The battery died in March. They worked just as well.",
     "citation": null,
     "badge": null,
     "grid": null
@@ -854,70 +841,40 @@
     "grid": null
    },
    {
-    "id": "lunch-left",
-    "topic": "lunch",
+    "id": "commute-delay-minutes",
+    "topic": "commute",
     "screen": "deck",
     "formula": null,
-    "value": 28,
-    "display": "28",
-    "lead": "You left your packed lunch at home",
-    "label": "times",
-    "short": "lunches left at home",
-    "quip": "You bought the same sandwich each time and called it variety.",
+    "value": 1129,
+    "display": "1,129",
+    "lead": "Delays added",
+    "label": "minutes to your commute",
+    "short": "minutes of commute delays",
+    "quip": "The announcement promised a short delay. It never said short compared to what.",
     "citation": null,
     "badge": null,
     "grid": null
    },
    {
-    "id": "window-switches",
-    "topic": "notifications",
+    "id": "fridge-clearout-email",
+    "topic": "kitchen",
     "screen": "deck",
     "formula": null,
-    "value": 393286,
-    "display": "393,286",
-    "lead": "You switched windows",
+    "value": 31,
+    "display": "31",
+    "lead": "The “fridge will be cleared on Friday” email arrived",
     "label": "times",
-    "short": "times you switched windows",
-    "quip": "Neither window was the one you needed.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "cold-cups",
-    "topic": "coffee",
-    "screen": "deck",
-    "formula": null,
-    "value": 162,
-    "display": "162",
-    "lead": "You came back from a call to a cold cup",
-    "label": "times",
-    "short": "cups gone cold",
-    "quip": "The microwave knows your face.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "unread-emails",
-    "topic": "inbox",
-    "screen": "deck",
-    "formula": null,
-    "value": 408,
-    "display": "408",
-    "lead": "You ended the year with",
-    "label": "unread emails",
-    "short": "unread emails on 31 December",
-    "quip": "Inbox zero happened once, on 2 January, for 40 minutes.",
+    "short": "fridge clear-out emails",
+    "quip": "Nobody has ever seen the fridge being cleared. It just feels lighter on Mondays.",
     "citation": null,
     "badge": null,
     "grid": null
    }
   ],
   "summaryStatIds": [
+   "hear-me",
    "just-seeing-this",
-   "lunch-left",
-   "window-switches"
+   "fridge-clearout-email"
   ],
   "wrappedSlides": [
    {
@@ -974,8 +931,8 @@
    }
   ],
   "persona": {
-   "name": "The Prompt Whisperer",
-   "description": "You can get anything out of an AI. Except a straight answer."
+   "name": "The Gentle Nudger",
+   "description": "Never chases. Just floats things back to the top, weekly, forever."
   },
   "participants": [
    {
@@ -1031,13 +988,28 @@
  "4294967295": {
   "seed": 4294967295,
   "code": "1z141z3",
-  "version": 3,
+  "version": 4,
   "meetingTitle": "Quick sync (90 min)",
   "timerStart": 4343,
   "themeOffset": 4,
   "jobTitle": "Global Owner of Prompt Operations",
   "tool": "AskBert Enterprise (AI)",
   "stats": [
+   {
+    "id": "prove-identity",
+    "topic": "tools",
+    "screen": "deck",
+    "formula": null,
+    "value": 1222,
+    "display": "1,222",
+    "lead": "Computers asked you to prove you were you",
+    "label": "times",
+    "short": "sign-ins and identity checks",
+    "quip": "Most Monday mornings, you weren’t entirely convinced either.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
    {
     "id": "password-resets",
     "topic": "tools",
@@ -1049,6 +1021,21 @@
     "label": "times",
     "short": "AskBert Enterprise (AI) password resets",
     "quip": "Each reset came with a 30-minute lockout and a deep breath.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "vpn-drops",
+    "topic": "it",
+    "screen": "deck",
+    "formula": null,
+    "value": 20,
+    "display": "20",
+    "lead": "The VPN dropped you",
+    "label": "times",
+    "short": "VPN drops",
+    "quip": "You can reconnect with your eyes closed now. Some mornings you do.",
     "citation": null,
     "badge": null,
     "grid": null
@@ -1084,6 +1071,21 @@
     "grid": null
    },
    {
+    "id": "take-offline",
+    "topic": "deferral",
+    "screen": "deck",
+    "formula": null,
+    "value": 120,
+    "display": "120",
+    "lead": "You heard “let’s take this offline”",
+    "label": "times",
+    "short": "talks taken offline",
+    "quip": "You were all on a video call. Offline was the one place none of you could reach.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
     "id": "ai-pilots",
     "topic": "ai",
     "screen": "deck",
@@ -1097,57 +1099,12 @@
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "meeting-padding",
-    "topic": "calendar",
-    "screen": "deck",
-    "formula": null,
-    "value": 52,
-    "display": "52",
-    "lead": "You booked 30-minute meetings for 10 minutes of content",
-    "label": "times",
-    "short": "padded meetings",
-    "quip": "The other 20 minutes went on finding the content.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "adapter-ask",
-    "topic": "mishaps",
-    "screen": "deck",
-    "formula": null,
-    "value": 17,
-    "display": "17",
-    "lead": "You asked around for a USB-C to HDMI adapter",
-    "label": "times",
-    "short": "adapter hunts",
-    "quip": "6 times it was in the meeting-room drawer. Nobody checks the drawer.",
-    "citation": null,
-    "badge": "of USB-C adapter seekers",
-    "grid": null
-   },
-   {
-    "id": "just-seeing-this",
-    "topic": "chat",
-    "screen": "deck",
-    "formula": null,
-    "value": 180,
-    "display": "180",
-    "lead": "You typed “sorry, just seeing this”",
-    "label": "times",
-    "short": "times you typed “sorry, just seeing this”",
-    "quip": "You had seen it twice. Once on your phone, in the queue for coffee.",
-    "citation": null,
-    "badge": null,
-    "grid": null
    }
   ],
   "summaryStatIds": [
    "scroll-pages",
    "small-colleague",
-   "adapter-ask"
+   "take-offline"
   ],
   "wrappedSlides": [
    {
@@ -1192,8 +1149,8 @@
    }
   ],
   "persona": {
-   "name": "The Institutional Memory",
-   "description": "You remember why every workaround exists. Nobody asks."
+   "name": "The Gentle Nudger",
+   "description": "Never chases. Just floats things back to the top, weekly, forever."
   },
   "participants": [
    {

@@ -33,7 +33,7 @@ const STARRED = ['hotel-nights', 'printer-walks', 'cold-cups', 'unmute-bark', 'm
 const PERSONAS = ['The Gate-Change Sprinter', 'The Tray 2 Specialist', 'The Snack Negotiator', 'The 7:42 Regular', 'The Waist-Up Professional', 'The Early Joiner', 'The Emoji Responder'];
 
 test('version 3 adds the 12 starred jokes and 7 personas', () => {
-  assert.equal(content.CONTENT_VERSION, 3);
+  assert.ok(content.CONTENT_VERSION >= 3);
   const stats = new Map(content.stats.map((s) => [s.id, s]));
   for (const id of STARRED) assert.equal(stats.get(id)?.since, 3, `${id} missing or not since: 3`);
   const personas = new Map(content.personas.map((p) => [p.name, p]));

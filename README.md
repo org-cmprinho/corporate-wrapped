@@ -106,7 +106,9 @@ Add an entry to `stats` in [`docs/js/content/en.js`](docs/js/content/en.js):
 - `scale: 'log'`: draws small values more often than big ones. Use it for skewed real-world numbers, like unread emails, where the median is about 5 but the mean is 500.
 - `badge: 'of “Can you hear me?” askers worldwide'`: lets the "You're in the top 0.4%" slide use this stat.
 - A quip can also be a function `(n, ctx) => string` when the joke needs maths, or `{ text, tags }` so answers can rule it out (no printer quip for someone who unticked the printer).
-- `subject: 'adapter'`: jokes, personas, phrases and genres sharing a subject appear at most twice per wrap.
+- `subject: 'adapter'`: jokes, personas, phrases and genres sharing a subject appear at most twice per wrap. Give jokes with the same subject the same `topic`, or the topic cap can let three of them through. A test checks this.
+- **Tags rule jokes out, not just in.** Any tag the answers exclude drops the joke: `office` for remote workers, `home` for office workers, `ai` for people who never use AI, an unticked job item. So tag a joke only with what it needs: one tagged both `office` and `home` would only reach hybrid workers. A joke that mentions AI needs the `ai` tag.
+- Quips don't quote survey figures ("a quarter of office workers…"). Real statistics go in the `research:` comment, so a random number never looks like a survey result.
 - **`since: <version>`: required for every joke added after a release** (see "Random, but shareable"). Bump `CONTENT_VERSION` in `en.js` and give the new jokes `since` with the new number. Otherwise every link shared so far gets reshuffled.
 
 Run `node --test` afterwards. It renders every quip at the edges of its range and checks that links shared before still replay exactly.
@@ -119,7 +121,7 @@ A wrap is one 32-bit seed, written as a short code in the URL (`#w=k3j9x2`; `?w=
 - each value: `hash(seed, stat.id + ':v')`
 - each quip: `hash(seed, stat.id + ':q')`
 
-**Content versions keep shared links stable.** Each link carries `&v=<version>`. A link with no `v` dates from the first release and counts as version 1. The generator only draws from items whose `since` is at most that version. So new jokes never reshuffle old links: `tests/fixtures/v1-live-stats.json` pins 400 links from the first release and the tests check every one still shows the same jokes, numbers and quips.
+**Content versions keep shared links stable.** Each link carries `&v=<version>`. A link with no `v` dates from the first release and counts as version 1. The generator only draws from items whose `since` is at most that version. So new jokes never reshuffle old links: `tests/fixtures/v1-live-stats.json` pins 400 links from the first release, `v2-live-wraps.json` and `v3-live-wraps.json` pin 600 each from the later ones, and the tests check every one still shows the same jokes, numbers and quips. Before a release, pin the live version the same way.
 
 **What still changes an old link:**
 - Editing or removing a joke it shows.
