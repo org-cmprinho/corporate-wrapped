@@ -2,7 +2,7 @@
  "1": {
   "seed": 1,
   "code": "1",
-  "version": 2,
+  "version": 3,
   "meetingTitle": "Fwd: Re: Catch-up (moved again)",
   "timerStart": 2579,
   "themeOffset": 1,
@@ -22,6 +22,36 @@
     "quip": "It has been hanging there since Q1.",
     "citation": null,
     "badge": "of low-hanging-fruit spotters",
+    "grid": null
+   },
+   {
+    "id": "hotel-nights",
+    "topic": "hotel",
+    "screen": "deck",
+    "formula": null,
+    "value": 67,
+    "display": "67",
+    "lead": "You slept",
+    "label": "nights in hotels that all looked the same",
+    "short": "hotel nights",
+    "quip": "The ironing board fell out of the wardrobe every time.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "stale-slide",
+    "topic": "slides",
+    "screen": "deck",
+    "formula": null,
+    "value": 15,
+    "display": "15",
+    "lead": "You presented a slide with last year’s date on it",
+    "label": "times",
+    "short": "outdated slides presented",
+    "quip": "Half of all people have done it. The other half did not check.",
+    "citation": null,
+    "badge": null,
     "grid": null
    },
    {
@@ -126,40 +156,10 @@
       "81,993"
      ]
     ]
-   },
-   {
-    "id": "rto-calls",
-    "topic": "rto",
-    "screen": "deck",
-    "formula": null,
-    "value": 88,
-    "display": "88",
-    "lead": "You commuted to the office",
-    "label": "times to sit on video calls with people at home",
-    "short": "commutes to sit on video calls",
-    "quip": "You took the call from the kitchen. The office kitchen.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "ai-prompting",
-    "topic": "ai",
-    "screen": "deck",
-    "formula": null,
-    "value": 428,
-    "display": "428",
-    "lead": "You spent",
-    "label": "minutes prompting an AI to do 5-minute tasks",
-    "short": "minutes prompting for 5-minute tasks",
-    "quip": "In that time you could have done 86 of them by hand.",
-    "citation": null,
-    "badge": null,
-    "grid": null
    }
   ],
   "summaryStatIds": [
-   "low-hanging-fruit",
+   "hotel-nights",
    "odd-hours-calls",
    "keep-it-brief"
   ],
@@ -265,7 +265,7 @@
  "4242": {
   "seed": 4242,
   "code": "39u",
-  "version": 2,
+  "version": 3,
   "meetingTitle": "Retro of the retro",
   "timerStart": 7076,
   "themeOffset": 3,
@@ -301,6 +301,64 @@
     "citation": null,
     "badge": "of people who are polite to chatbots",
     "grid": null
+   },
+   {
+    "id": "file-locked",
+    "topic": "spreadsheets",
+    "screen": "spreadsheet",
+    "formula": "=WHO(HAS(file, \"open\"))",
+    "value": 230,
+    "display": "230",
+    "lead": "The file was locked for editing",
+    "label": "times",
+    "short": "locked files",
+    "quip": "63 times it was a colleague on holiday.",
+    "citation": null,
+    "badge": null,
+    "grid": [
+     [
+      "45,722",
+      "60,009",
+      "57,078",
+      "84,479",
+      "#DIV/0!"
+     ],
+     [
+      "#N/A",
+      "70,114",
+      "70,799",
+      "28,423",
+      "67,566"
+     ],
+     [
+      "70,794",
+      "7,085",
+      "95,176",
+      "#REF!",
+      "12,816"
+     ],
+     [
+      "9,671",
+      "49,533",
+      "2,745",
+      "55,211",
+      "21,064"
+     ],
+     [
+      "37,978",
+      "26,352",
+      "2,654",
+      "3,220",
+      "38,188"
+     ],
+     [
+      "83,090",
+      "36,159",
+      "68,671",
+      "16,163",
+      "#REF!"
+     ]
+    ]
    },
    {
     "id": "doorbell",
@@ -348,31 +406,16 @@
     "grid": null
    },
    {
-    "id": "see-screen",
-    "topic": "calls",
+    "id": "printer-walks",
+    "topic": "printer-trips",
     "screen": "deck",
     "formula": null,
-    "value": 158,
-    "display": "158",
-    "lead": "You asked “Can you see my screen?”",
+    "value": 8,
+    "display": "8",
+    "lead": "You walked to the printer and found nothing there",
     "label": "times",
-    "short": "times you asked “Can you see my screen?”",
-    "quip": "They could. Including the other tab.",
-    "citation": null,
-    "badge": "of “Can you see my screen?” askers",
-    "grid": null
-   },
-   {
-    "id": "tool-wait",
-    "topic": "tools",
-    "screen": "deck",
-    "formula": null,
-    "value": 3963,
-    "display": "3,963",
-    "lead": "You waited",
-    "label": "minutes for Intranetopia Next (old) to load",
-    "short": "minutes waiting for Intranetopia Next (old)",
-    "quip": "Intranetopia Next (old) thanks you for your patience. It has none.",
+    "short": "empty-handed printer trips",
+    "quip": "It went to the printer on the third floor. It always does.",
     "citation": null,
     "badge": null,
     "grid": null
@@ -380,8 +423,8 @@
   ],
   "summaryStatIds": [
    "ai-polite",
-   "thrilled-to-announce",
-   "see-screen"
+   "file-locked",
+   "thrilled-to-announce"
   ],
   "wrappedSlides": [
    {
@@ -431,8 +474,8 @@
    }
   ],
   "persona": {
-   "name": "The Adapter Hoarder",
-   "description": "Three USB-C adapters in your bag. None of them the right one."
+   "name": "The Gate-Change Sprinter",
+   "description": "You know your seat, your platform and the only working socket in the terminal."
   },
   "participants": [
    {
@@ -488,7 +531,7 @@
  "123456789": {
   "seed": 123456789,
   "code": "21i3v9",
-  "version": 2,
+  "version": 3,
   "meetingTitle": "Retro of the retro",
   "timerStart": 7346,
   "themeOffset": 3,
@@ -541,6 +584,64 @@
     "grid": null
    },
    {
+    "id": "file-locked",
+    "topic": "spreadsheets",
+    "screen": "spreadsheet",
+    "formula": "=WHO(HAS(file, \"open\"))",
+    "value": 121,
+    "display": "121",
+    "lead": "The file was locked for editing",
+    "label": "times",
+    "short": "locked files",
+    "quip": "26 times it was a colleague on holiday.",
+    "citation": null,
+    "badge": null,
+    "grid": [
+     [
+      "63,679",
+      "34,093",
+      "27,158",
+      "16,154",
+      "69,694"
+     ],
+     [
+      "97,828",
+      "20,585",
+      "30,173",
+      "22,422",
+      "76,452"
+     ],
+     [
+      "82,400",
+      "91,249",
+      "69,646",
+      "61,826",
+      "46,988"
+     ],
+     [
+      "23,017",
+      "31,351",
+      "22,471",
+      "61,039",
+      "#DIV/0!"
+     ],
+     [
+      "10,505",
+      "11,534",
+      "68,761",
+      "85,414",
+      "60,753"
+     ],
+     [
+      "92,004",
+      "20,449",
+      "32,862",
+      "46,780",
+      "72,672"
+     ]
+    ]
+   },
+   {
     "id": "doorbell",
     "topic": "home",
     "screen": "deck",
@@ -583,21 +684,6 @@
     "quip": "Is the printer working for anyone? No. No, it is not.",
     "citation": null,
     "badge": "of printer victims",
-    "grid": null
-   },
-   {
-    "id": "on-time",
-    "topic": "punctuality",
-    "screen": "deck",
-    "formula": null,
-    "value": 88.9,
-    "display": "88.9%",
-    "lead": "You were on time for",
-    "label": "of your meetings",
-    "short": "of meetings on time",
-    "quip": "The other 11.1%, the previous meeting ran over. It always does.",
-    "citation": null,
-    "badge": null,
     "grid": null
    }
   ],
@@ -715,13 +801,28 @@
  "2654435761": {
   "seed": 2654435761,
   "code": "17wdrqp",
-  "version": 2,
+  "version": 3,
   "meetingTitle": "Alignment on the alignment",
   "timerStart": 5044,
   "themeOffset": 3,
   "jobTitle": "Honorary Lead of Follow-Up Excellence",
   "tool": "LeaveMate Pro",
   "stats": [
+   {
+    "id": "laundry-loads",
+    "topic": "chores",
+    "screen": "deck",
+    "formula": null,
+    "value": 79,
+    "display": "79",
+    "lead": "You ran",
+    "label": "loads of laundry between calls",
+    "short": "loads of laundry between calls",
+    "quip": "The spin cycle joined 15 of the calls.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
    {
     "id": "hear-me",
     "topic": "calls",
@@ -753,6 +854,21 @@
     "grid": null
    },
    {
+    "id": "lunch-left",
+    "topic": "lunch",
+    "screen": "deck",
+    "formula": null,
+    "value": 28,
+    "display": "28",
+    "lead": "You left your packed lunch at home",
+    "label": "times",
+    "short": "lunches left at home",
+    "quip": "You bought the same sandwich each time and called it variety.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
     "id": "window-switches",
     "topic": "notifications",
     "screen": "deck",
@@ -763,6 +879,21 @@
     "label": "times",
     "short": "times you switched windows",
     "quip": "Neither window was the one you needed.",
+    "citation": null,
+    "badge": null,
+    "grid": null
+   },
+   {
+    "id": "cold-cups",
+    "topic": "coffee",
+    "screen": "deck",
+    "formula": null,
+    "value": 162,
+    "display": "162",
+    "lead": "You came back from a call to a cold cup",
+    "label": "times",
+    "short": "cups gone cold",
+    "quip": "The microwave knows your face.",
     "citation": null,
     "badge": null,
     "grid": null
@@ -781,57 +912,12 @@
     "citation": null,
     "badge": null,
     "grid": null
-   },
-   {
-    "id": "meeting-minutes",
-    "topic": "calls",
-    "screen": "deck",
-    "formula": null,
-    "value": 17847,
-    "display": "17,847",
-    "lead": "You spent",
-    "label": "minutes in meetings",
-    "short": "minutes in meetings",
-    "quip": "That’s 297 hours. The agenda covered about twelve.",
-    "citation": null,
-    "badge": "of meeting attendees on Earth",
-    "grid": null
-   },
-   {
-    "id": "sorry-late-reply",
-    "topic": "email",
-    "screen": "deck",
-    "formula": null,
-    "value": 220,
-    "display": "220",
-    "lead": "You wrote “Sorry for the late reply”",
-    "label": "times",
-    "short": "“Sorry for the late reply” emails",
-    "quip": "Average delay: 11 minutes.",
-    "citation": null,
-    "badge": null,
-    "grid": null
-   },
-   {
-    "id": "status-green",
-    "topic": "chat",
-    "screen": "deck",
-    "formula": null,
-    "value": 89,
-    "display": "89.0%",
-    "lead": "Your status dot was green for",
-    "label": "of the working day",
-    "short": "of the day with a green dot",
-    "quip": "The other 11.0% you made coffee and felt guilty.",
-    "citation": null,
-    "badge": null,
-    "grid": null
    }
   ],
   "summaryStatIds": [
    "just-seeing-this",
-   "window-switches",
-   "status-green"
+   "lunch-left",
+   "window-switches"
   ],
   "wrappedSlides": [
    {
@@ -945,7 +1031,7 @@
  "4294967295": {
   "seed": 4294967295,
   "code": "1z141z3",
-  "version": 2,
+  "version": 3,
   "meetingTitle": "Quick sync (90 min)",
   "timerStart": 4343,
   "themeOffset": 4,

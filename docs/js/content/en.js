@@ -31,7 +31,7 @@
 
 // Content versions keep shared links stable: a link replays the pool it was made with.
 // Items added later carry `since: <version>`; links without `&v=` are version 1.
-export const CONTENT_VERSION = 2;
+export const CONTENT_VERSION = 3;
 
 export const STATS_PER_WRAP = 7;
 export const MAX_PER_TOPIC = 2;
@@ -1145,6 +1145,185 @@ export const stats = [
     // research: median tenure 4.1 years; about 30% of workers aged 25+ have 10+ years with their employer (BLS, Jan 2026). Count estimated.
     quips: ['You were right {x:time|times}.', 'Nobody remembers 2019 like you do.'],
   },
+
+  // ── Version 3: one more joke for each thin survey answer (Fable research) ──
+  {
+    id: 'hotel-nights',
+    since: 3,
+    topic: 'hotel',
+    tags: ['travel'],
+    lead: 'You slept',
+    label: ['night in a hotel', 'nights in hotels that all looked the same'],
+    short: 'hotel nights',
+    min: 4,
+    max: 88,
+    // research: the top 10% of business travellers average 88 nights away a year (Expensify citing
+    // FinancesOnline; seen). Light travellers a few trips × 1–2 nights. Estimate for the low end.
+    quips: ['You tried every switch. The lamp by the bed remains a mystery.', 'The ironing board fell out of the wardrobe every time.'],
+  },
+  {
+    id: 'printer-walks',
+    since: 3,
+    topic: 'printer-trips',
+    tags: ['printing', 'office'],
+    subject: 'printer',
+    lead: 'You walked to the printer and found nothing there',
+    label: ['time', 'times'],
+    short: 'empty-handed printer trips',
+    min: 5,
+    max: 60,
+    x: { fractionOf: [0.2, 0.5] },
+    // research: printer downtime ~8.5 min/day and a ~9 m walk to the printer (Epson EMEA; search snippet only).
+    // Count is an estimate, kept modest.
+    quips: ['It went to the printer on the third floor. It always does.', '{x:time|times} it printed an hour later, on the wrong floor.'],
+  },
+  {
+    id: 'cold-cups',
+    since: 3,
+    topic: 'coffee',
+    tags: ['coffee', 'meetings'],
+    subject: 'coffee',
+    lead: 'You came back from a call to a cold cup',
+    label: ['time', 'times'],
+    short: 'cups gone cold',
+    min: 45,
+    max: 450,
+    x: { fractionOf: [0.2, 0.6] },
+    // research: nearly half of US workers drink 3+ cups a day (Staples; search snippet).
+    // 2–4 cups × 225 days × 10–50% gone cold. Estimate.
+    quips: ['You drank {x} of them anyway.', 'The microwave knows your face.'],
+  },
+  {
+    id: 'unmute-bark',
+    since: 3,
+    topic: 'noise',
+    tags: ['pets', 'home', 'video'],
+    lead: 'Your pet spoke up the moment you unmuted',
+    label: ['time', 'times'],
+    short: 'perfectly timed pet noises',
+    min: 15,
+    max: 150,
+    // research: 58% of pet owners were interrupted by a pet while working from home (Lombardo Homes 2020; seen,
+    // secondary). No count data exists; estimate kept modest.
+    quips: ['Three hours of silence first. It was waiting.', 'The delivery van was two streets away. It knew.'],
+  },
+  {
+    id: 'mute-mediation',
+    since: 3,
+    topic: 'mediation',
+    tags: ['kids', 'home', 'video'],
+    lead: 'You muted yourself to settle a dispute',
+    label: ['time', 'times'],
+    short: 'disputes settled on mute',
+    min: 20,
+    max: 300,
+    x: { fractionOf: [0.3, 0.7] },
+    // research: children interrupted 25 of a parent's work meetings a week (OnePoll for Sittercity, 2,000 US parents,
+    // Oct 2020; seen). Pandemic-era, so the range sits well below it. Estimate.
+    quips: ['Both parties accepted the ruling {x:time|times}.', 'It was about the blue cup. It is always the blue cup.'],
+  },
+  {
+    id: 'acronym-lookups',
+    since: 3,
+    topic: 'jargon',
+    tags: ['newbie'],
+    lead: 'You secretly looked up',
+    label: ['acronym', 'acronyms'],
+    short: 'acronyms looked up in secret',
+    min: 30,
+    max: 400,
+    // research: 45% have pretended to understand an acronym instead of asking (Adobe Acrobat survey, 1,000+ Americans,
+    // 2024; seen). Count is an estimate.
+    quips: ['Three of them mean different things on different floors.', 'Nearly half of people just pretend to know. You checked.'],
+  },
+  {
+    id: 'old-names',
+    since: 3,
+    topic: 'naming',
+    tags: ['veteran'],
+    lead: 'You called something by its old name',
+    label: ['time', 'times'],
+    short: 'old names used',
+    min: 30,
+    max: 400,
+    // research: 42% of institutional knowledge is unique to the individual (Panopto 2018, n=1,000, via HR Dive; seen).
+    // Count is an estimate.
+    quips: ['It was renamed twice. You are two names behind and at peace.', 'The new people nodded and looked it up later.'],
+  },
+  {
+    id: 'lunch-left',
+    since: 3,
+    topic: 'lunch',
+    tags: ['commute', 'office'],
+    lead: 'You left your packed lunch at home',
+    label: ['time', 'times'],
+    short: 'lunches left at home',
+    min: 3,
+    max: 40,
+    // research: no data found; estimate kept modest.
+    quips: ['It was on the counter. It watched you leave.', 'You bought the same sandwich each time and called it variety.'],
+  },
+  {
+    id: 'file-locked',
+    since: 3,
+    topic: 'spreadsheets',
+    tags: ['spreadsheets'],
+    subject: 'spreadsheet',
+    screen: 'spreadsheet',
+    formula: '=WHO(HAS(file, "open"))',
+    lead: 'The file was locked for editing',
+    label: ['time', 'times'],
+    short: 'locked files',
+    min: 20,
+    max: 300,
+    x: { fractionOf: [0.1, 0.4] },
+    // research: no data found on locked files; estimate.
+    quips: ['It was you, on the other laptop.', '{x:time|times} it was a colleague on holiday.'],
+  },
+  {
+    id: 'stale-slide',
+    since: 3,
+    topic: 'slides',
+    tags: ['slides'],
+    subject: 'deck',
+    lead: "You presented a slide with last year's date on it",
+    label: ['time', 'times'],
+    short: 'outdated slides presented',
+    min: 2,
+    max: 30,
+    x: { fractionOf: [0.2, 0.6] },
+    // research: every second person has reused outdated content; 84% regularly rebuild near-identical decks
+    // (empower/Kantar 2025, ~1,000 US office workers; seen). Count is an estimate.
+    quips: ['Somebody noticed {x:time|times}. Everybody noticed the old logo.', 'Half of all people have done it. The other half did not check.'],
+  },
+  {
+    id: 'whose-eod',
+    since: 3,
+    topic: 'deadlines',
+    tags: ['timezones'],
+    lead: 'You asked “whose end of day?”',
+    label: ['time', 'times'],
+    short: 'times you asked “whose end of day?”',
+    min: 20,
+    max: 200,
+    // research: 30% of meetings span multiple time zones (Microsoft Work Trend Index 2025). Count is an estimate.
+    quips: ['Theirs. It is always theirs.', 'You delivered at your end of day. It was their lunch.'],
+  },
+  {
+    id: 'laundry-loads',
+    since: 3,
+    topic: 'chores',
+    tags: ['home'],
+    lead: 'You ran',
+    label: ['load of laundry between calls', 'loads of laundry between calls'],
+    short: 'loads of laundry between calls',
+    min: 20,
+    max: 150,
+    x: { fractionOf: [0.1, 0.3] },
+    // research: nearly half of remote workers do chores or multitask on calls (SurveyMonkey, n=3,117; search snippet).
+    // Estimate.
+    quips: ['The spin cycle joined {x} of the calls.', 'It is still in the machine. It has been since the 2 p.m.'],
+  },
 ];
 
 // ── Wrapped-style slides ─────────────────────────────────────────────────────
@@ -1270,6 +1449,13 @@ export const personas = [
   { name: 'The Pet Co-Host', description: 'Your cat has more camera time than your manager.', tags: ['pets'], since: 2 },
   { name: 'The Institutional Memory', description: 'You remember why every workaround exists. Nobody asks.', tags: ['veteran'], since: 2 },
   { name: 'The Eager Newcomer', description: "You still read the onboarding docs. Someone should tell you they're out of date.", tags: ['newbie'], since: 2 },
+  { name: 'The Gate-Change Sprinter', description: 'You know your seat, your platform and the only working socket in the terminal.', tags: ['travel'], since: 3 },
+  { name: 'The Tray 2 Specialist', description: 'You know which drawer to open, which to slam, and when to walk away.', tags: ['printing'], subject: 'printer', since: 3 },
+  { name: 'The Snack Negotiator', description: 'You chair two meetings at once. Only one is about biscuits.', tags: ['kids'], since: 3 },
+  { name: 'The 7:42 Regular', description: 'Same carriage, same door, same nod to the same stranger. You have never spoken.', tags: ['commute'], since: 3 },
+  { name: 'The Waist-Up Professional', description: 'Shirt for the camera, slippers for the soul.', tags: ['home', 'video'], since: 3 },
+  { name: 'The Early Joiner', description: 'Two minutes early, alone with the organiser, comparing weather.', tags: ['video'], since: 3 },
+  { name: 'The Emoji Responder', description: "Thumbs-up for yes, eyes for 'on it', confetti for anything that ships.", tags: ['chat'], since: 3 },
 ];
 
 export const titleParts = {
