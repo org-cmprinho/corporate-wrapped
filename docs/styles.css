@@ -990,16 +990,15 @@ a { color: inherit; }
   background: #FF5A52;
   vertical-align: 2px;
 }
-.skip-own { margin: 14px 0 0; color: var(--chrome-dim); }
-.skip-own a { color: var(--chrome-ink); }
-.link-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--chrome-ink);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+/* Join first; "Make it about me" (and on someone else's wrap "Surprise me") beside it. */
+.join-actions,
+.own-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.join-actions.is-shared .own-actions { flex-basis: 100%; } /* their Join on its own row, your two options below */
+.join-help { margin: 14px 0 0; max-width: 44ch; color: var(--chrome-dim); font-size: 0.9375rem; }
+@media (max-width: 760px) {
+  .join-actions > .btn,
+  .own-actions { flex: 1 1 100%; }
+  .own-actions .btn { flex: 1 1 0; padding: 0 10px; white-space: nowrap; }
 }
 .device-toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 #lobby-mic[aria-pressed='true'] { background: var(--leave); color: #fff; }
@@ -1098,4 +1097,73 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .call-bar { gap: 8px; }
   .call-credits summary { padding: 4px; }
+}
+
+/* ── v4 review: summary card fits, quip set apart ────────────────────────── */
+
+/* The card is what people screenshot: no pill over it, footer in the flow so it
+   moves down with long content instead of being drawn over it. */
+.call.is-summary .presenting { display: none; }
+.summary { padding-bottom: 3.5cqh; }
+.summary .slide-foot { position: static; margin-top: auto; }
+.summary-persona-label { font-size: 0.6em; font-weight: 600; font-stretch: 100%; }
+
+@media (max-width: 760px) {
+  /* On phones the last slide drops the tiles, which gives the card its room back. */
+  /* The meeting bar goes too (no photos are on screen, so no credits are needed),
+     and the stage takes over the freed rows. */
+  .call.is-summary .tiles,
+  .call.is-summary .call-bar { display: none; }
+  .call.is-summary { grid-template-rows: minmax(0, 1fr) auto auto; }
+  .call.is-summary .call-body { grid-template-rows: minmax(0, 1fr); }
+  .call.is-summary .toolbar { padding-top: 4px; }
+  .call.is-summary .summary { padding-top: 4cqh; gap: 1cqh; }
+  .summary { padding-bottom: 3cqh; }
+  .summary-title { font-size: clamp(1.5rem, 5.6cqh, 3rem); }
+  .summary-line { font-size: 0.875rem; line-height: 1.28; }
+  .summary-stats li { padding: 4px 9px; font-size: 0.8125rem; line-height: 1.25; }
+  .summary-stats strong { font-size: 1.35rem; }
+  .swatches { gap: 8px; }
+  .swatch { width: 32px; height: 32px; }
+
+  /* Stacked stat slides: a hairline between the headline and the quip, so a quip
+     that starts with a number doesn't read as a second statistic. */
+  .stat-side {
+    margin-top: 3cqh;
+    padding-top: 2.5cqh;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+  .stat-side .quip { margin-top: 0; }
+}
+
+/* ── v4 review: survey exits ─────────────────────────────────────────────── */
+.survey-back {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 8px 0;
+  color: var(--chrome-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.survey-skip { margin: 10px 0 0; color: var(--chrome-dim); }
+.survey-skip a { color: var(--chrome-ink); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 370px) {
+  .swatches { gap: 6px; } /* leaves the name field room for its placeholder */
+}
+
+/* The last slide may use the whole stage height: on an upright tablet a 16:9 card
+   is too short for the summary. Its text is sized by the card's shorter side
+   (cqmin), which is the height on a 16:9 card, so wide screens look the same. */
+.call.is-summary .screen { height: 100cqh; }
+@media (max-height: 500px) {
+  .call.is-summary .stage { min-height: 100dvh; }
+}
+@media (min-width: 761px) {
+  .summary { gap: 1.8cqmin; padding-top: 6cqmin; }
+  .summary-kicker { font-size: clamp(0.9rem, 3cqmin, 1.25rem); }
+  .summary-title { font-size: clamp(1.8rem, 11cqmin, 5.2rem); }
+  .summary-persona { font-size: clamp(1.1rem, 5cqmin, 2.2rem); }
+  .summary-stats li { padding: 1.6cqmin 1.4cqw; font-size: clamp(0.8rem, 2.6cqmin, 1.1rem); }
+  .summary-stats strong { font-size: clamp(1.6rem, 8cqmin, 3.6rem); }
+  .summary-line { font-size: clamp(0.9rem, 3cqmin, 1.3rem); }
 }

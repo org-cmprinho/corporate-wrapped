@@ -28,7 +28,9 @@ const ui = {
   lobbyMic: $('lobby-mic'),
   lobbyMicLabel: $('lobby-mic-label'),
   lobbyCam: $('lobby-cam'),
-  skipOwn: $('skip-own'),
+  joinActions: $('join-actions'),
+  joinHelp: $('join-help'),
+  makeOwn: $('make-own'),
   skipRandom: $('skip-random'),
   summaryActions: $('summary-actions'),
   creditsBox: document.querySelector('.call-credits'),
@@ -71,8 +73,9 @@ const withUtm = (url) => `${url}${url.includes('?') ? '&' : '?'}${UTM}`;
 // ── Seeds and the URL ────────────────────────────────────────────────────────
 
 // Reads the wrap from the URL. `fresh` makes a new wrap but keeps the current
-// survey answers, so "New wrap" on a tailored wrap stays tailored.
-function loadWrap({ fresh = false } = {}) {
+// survey answers, so "New wrap" on a tailored wrap stays tailored. `push` gives the
+// new wrap its own history entry, so Back returns to the previous one.
+function loadWrap({ fresh = false, push = false, view = history.state?.view ?? null } = {}) {
   const link = readLink(location.hash, location.search);
   let seed = fresh ? null : parseCode(link.code);
   const answers = fresh ? state.answers : decodeProfile(link.profile);
@@ -93,16 +96,30 @@ function loadWrap({ fresh = false } = {}) {
   state.shared = shared;
   state.slides = buildSlides(state.wrap);
   state.index = 0;
-  writeLink();
+  writeLink({ push, view });
 }
 
 // Puts the current wrap (and its card colour) in the address bar, ready to share.
-function writeLink() {
+// History entries remember whether they are the lobby or the call (`view`).
+function writeLink({ push = false, view = history.state?.view ?? null } = {}) {
   const { code, profile, version } = state.wrap;
-  history.replaceState(null, '', `${location.pathname}${linkHash(code, profile, { version, colour: state.colour })}`);
+  const url = `${location.pathname}${linkHash(code, profile, { version, colour: state.colour })}`;
+  const entry = view ? { view } : null;
+  if (push) history.pushState(entry, '', url);
+  else history.replaceState(entry, '', url);
 }
 
 // ── Lobby ────────────────────────────────────────────────────────────────────
+
+const LOBBY_HELP = {
+  random: 'Join for a random year. Make it about me asks 9 quick questions first, so the jokes fit your job.',
+  shared: 'Or skip theirs. Surprise me starts a random year of your own. Make it about me asks 9 quick questions first.',
+  tailored: 'Answers not quite right? Make it about me reopens the survey with them filled in.',
+};
+
+// The survey link: on your own tailored wrap it opens with your answers filled in,
+// never with a colleague's.
+const surveyHref = (wrap) => (!state.shared && wrap.profile ? `custom/#p=${wrap.profile}` : 'custom/');
 
 function renderLobby() {
   const { wrap } = state;
@@ -115,8 +132,13 @@ function renderLobby() {
   ui.lobbyTailored.textContent = wrap.tailoredTo ? `Tailored to: ${wrap.tailoredTo}.` : '';
   ui.lobbyMeta.textContent = `“${wrap.meetingTitle}” has started. ${people[0]}, ${people[1]} and the AI notetaker are already in the call.`;
   ui.join.textContent = state.shared ? 'Join and see their 2026' : 'Join and see my 2026';
-  // Someone else's wrap: offer to skip straight to your own.
-  ui.skipOwn.hidden = !state.shared;
+  // Every lobby offers your own tailored wrap; someone else's also offers a random one.
+  ui.skipRandom.hidden = !state.shared;
+  ui.makeOwn.href = surveyHref(wrap);
+  ui.joinActions.classList.toggle('is-shared', state.shared);
+  ui.joinHelp.textContent = state.shared
+    ? LOBBY_HELP.shared
+    : wrap.profile ? LOBBY_HELP.tailored : LOBBY_HELP.random;
 
   ui.previewVideo.querySelector('img')?.remove();
   if (wrap.lobbyPhoto) {
@@ -138,6 +160,8 @@ function showLobby() {
 // ── The call ─────────────────────────────────────────────────────────────────
 
 function joinCall() {
+  // Joining is a step in history: Back leaves the call for the lobby, not the site.
+  if (history.state?.view !== 'call') history.pushState({ view: 'call' }, '', location.href);
   ui.lobby.hidden = true;
   ui.call.hidden = false;
   ui.meetingTitle.textContent = state.wrap.meetingTitle;
@@ -447,9 +471,9 @@ function summarySlide(index, total, defaultTheme) {
   const theme = state.colour ?? defaultTheme;
   const picks = wrap.stats.filter((s) => wrap.summaryStatIds.includes(s.id));
   return el('article', { class: `slide summary theme-${theme}` },
-    el('p', { class: 'summary-kicker' }, cardKicker(readName())),
+    el('p', { class: 'summary-kicker' }, cardKicker(state.shared ? '' : readName())),
     el('h2', { class: 'summary-title' }, wrap.jobTitle),
-    el('p', { class: 'summary-persona' }, wrap.persona.name),
+    el('p', { class: 'summary-persona' }, el('span', { class: 'summary-persona-label' }, 'Work persona: '), wrap.persona.name),
     el('ul', { class: 'summary-stats' }, picks.map((s) => el('li', {}, el('strong', {}, s.display), ` ${s.short}`))),
     el('p', { class: 'summary-line' }, 'Top phrase: ', el('strong', {}, `“${wrap.topPhrases[0].text}”`)),
     el('p', { class: 'summary-line' },
@@ -463,9 +487,7 @@ function renderSummaryActions(defaultTheme) {
   const { wrap } = state;
   const current = state.colour ?? defaultTheme;
   const status = el('p', { class: 'share-status', role: 'status' });
-  // Two ways to the next wrap: fully random, or via the survey. On your own
-  // tailored wrap the survey opens with your answers filled in.
-  const surveyHref = !state.shared && wrap.profile ? `custom/#p=${wrap.profile}` : 'custom/';
+  // Two ways to the next wrap: fully random, or via the survey.
   const swatches = COLOURS.map((colour) =>
     el('button', {
       class: `swatch swatch-${colour}`,
@@ -480,28 +502,35 @@ function renderSummaryActions(defaultTheme) {
       },
     }),
   );
+  const nameHint = (name) => status.replaceChildren(name.trim() ? 'Your name stays on this screen. It is not in the link.' : '');
   const nameInput = el('input', {
     class: 'name-input',
     type: 'text',
     maxlength: '24',
     value: readName(),
-    placeholder: 'Your name, for the screenshot',
+    placeholder: 'Add your name',
     'aria-label': 'Name on the card. It stays on your screen and is never shared.',
     oninput: (event) => {
       saveName(event.target.value);
       const kicker = ui.screen.querySelector('.summary-kicker');
       if (kicker) kicker.textContent = cardKicker(event.target.value);
+      nameHint(event.target.value);
     },
+    // The hint is for while you type; afterwards the card needs the room.
+    onblur: () => nameHint(''),
   });
+  const share = (label, kind) => el('button', { class: `btn ${kind}`, type: 'button', onclick: () => shareWrap(status) }, label);
+  const surprise = (kind) => el('button', { class: `btn ${kind}`, type: 'button', onclick: newRandomWrap }, NEXT_WRAP_LABELS.random);
+  const makeOwn = (kind) => el('a', { class: `btn ${kind}`, href: surveyHref(wrap) }, NEXT_WRAP_LABELS.tailored);
+  // A colleague's wrap ends on getting your own; yours ends on sharing it.
+  const actions = state.shared
+    ? [makeOwn('btn-primary'), surprise('btn-quiet'), share('Share this wrap', 'btn-quiet')]
+    : [share('Share my wrap', 'btn-primary'), surprise('btn-quiet'), makeOwn('btn-quiet')];
   ui.summaryActions.replaceChildren(
-    el('div', { class: 'actions-row' },
-      el('button', { class: 'btn btn-primary', type: 'button', onclick: () => shareWrap(status) }, 'Share my wrap'),
-      el('button', { class: 'btn btn-quiet', type: 'button', onclick: newRandomWrap }, NEXT_WRAP_LABELS.random),
-      el('a', { class: 'btn btn-quiet', href: surveyHref }, NEXT_WRAP_LABELS.tailored),
-    ),
+    el('div', { class: `actions-row${state.shared ? ' actions-shared' : ''}` }, actions),
     el('div', { class: 'actions-row actions-personalise' },
       el('div', { class: 'swatches', role: 'group', 'aria-label': 'Card colour' }, swatches),
-      nameInput,
+      state.shared ? null : nameInput,
     ),
     status,
   );
@@ -514,12 +543,18 @@ function show(index, { focus = false } = {}) {
   const node = slide.render(state.index, total);
   ui.screen.replaceChildren(node);
 
+  const isSummary = slide.kind === 'summary';
   ui.prev.disabled = state.index === 0;
   ui.next.disabled = state.index === total - 1;
+  // On the last slide the actions take over: no dead "Next slide" under them.
+  if (isSummary && document.activeElement === ui.next) ui.screen.focus({ preventScroll: true });
+  ui.next.hidden = isSummary;
+  // Phones hide the tiles there so the card fits (see styles.css).
+  ui.call.classList.toggle('is-summary', isSummary);
 
   // The summary's actions live below the card, so screenshots of the card stay clean.
-  ui.summaryActions.hidden = slide.kind !== 'summary';
-  if (slide.kind === 'summary') renderSummaryActions(slide.theme);
+  ui.summaryActions.hidden = !isSummary;
+  if (isSummary) renderSummaryActions(slide.theme);
 
   const botStatus = ui.tiles.querySelector('[data-status="bot"]');
   if (botStatus) {
@@ -560,7 +595,7 @@ async function shareWrap(status) {
   const url = location.href;
   const data = {
     title: 'Corporate Wrapped 2026',
-    text: `My Corporate Wrapped 2026: ${state.wrap.persona.name}. Yours is one click away.`,
+    text: `${state.shared ? 'A' : 'My'} Corporate Wrapped 2026: ${state.wrap.persona.name}. Yours is one click away.`,
     url,
   };
   if (navigator.share) {
@@ -581,10 +616,10 @@ async function shareWrap(status) {
   }
 }
 
-// A fresh, fully random wrap: drops any survey answers.
+// A fresh, fully random wrap: drops any survey answers. Back returns to the old one.
 function newRandomWrap() {
   state.answers = null;
-  loadWrap({ fresh: true });
+  loadWrap({ fresh: true, push: true, view: 'call' });
   ui.meetingTitle.textContent = state.wrap.meetingTitle;
   renderTiles();
   startTimer(state.wrap.timerStart);
@@ -601,10 +636,23 @@ ui.mic.addEventListener('click', () => setMuted(ui.mic.getAttribute('aria-presse
 ui.leave.addEventListener('click', () => ui.leaveDialog.showModal());
 ui.leaveDialog.addEventListener('close', () => {
   if (ui.leaveDialog.returnValue === 'leave') {
-    showLobby();
-    ui.join.focus();
+    // Leaving is the same step back as the browser's Back button (see popstate below).
+    if (history.state?.view === 'call') history.back();
+    else leaveCall();
   }
   ui.leaveDialog.returnValue = '';
+});
+
+function leaveCall() {
+  showLobby();
+  ui.join.focus();
+}
+
+// Back from the call returns to the lobby. Between wraps, the hashchange handler takes over.
+window.addEventListener('popstate', (event) => {
+  if (ui.call.hidden || event.state?.view === 'call') return;
+  if (ui.leaveDialog.open) ui.leaveDialog.close();
+  leaveCall();
 });
 
 // Tap the left third of the slide to go back, anywhere else to go forward.
@@ -643,7 +691,7 @@ ui.lobbyCam.addEventListener('click', () => {
 
 ui.skipRandom.addEventListener('click', () => {
   state.answers = null;
-  loadWrap({ fresh: true });
+  loadWrap({ fresh: true, push: true, view: null }); // Back returns to the colleague's wrap
   renderLobby();
   ui.join.focus();
 });
@@ -676,7 +724,7 @@ window.addEventListener('hashchange', () => {
   showLobby();
 });
 
-loadWrap();
+loadWrap({ view: null }); // a fresh page always opens in the lobby
 renderLobby();
 
 // Clicking anywhere outside the open credits popover closes it.

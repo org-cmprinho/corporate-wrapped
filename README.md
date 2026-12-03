@@ -109,6 +109,8 @@ Add an entry to `stats` in [`docs/js/content/en.js`](docs/js/content/en.js):
 - `subject: 'adapter'`: jokes, personas, phrases and genres sharing a subject appear at most twice per wrap. Give jokes with the same subject the same `topic`, or the topic cap can let three of them through. A test checks this.
 - **Tags rule jokes out, not just in.** Any tag the answers exclude drops the joke: `office` for remote workers, `home` for office workers, `ai` for people who never use AI, an unticked job item. So tag a joke only with what it needs: one tagged both `office` and `home` would only reach hybrid workers. A joke that mentions AI needs the `ai` tag.
 - Quips don't quote survey figures ("a quarter of office workers…"). Real statistics go in the `research:` comment, so a random number never looks like a survey result.
+- **When the label is "times", `short` is the whole headline.** The slide shows only "412 / times you asked “Can you hear me?”", never the lead. So write it as a clause that says who did what ("times your video froze mid-sentence"), not a coined noun ("mid-sentence freezes").
+- If `min` is 1 or less, give `short` both forms, `['forgotten charger', 'forgotten chargers']`, or the card says "1 forgotten chargers".
 - **`since: <version>`: required for every joke added after a release** (see "Random, but shareable"). Bump `CONTENT_VERSION` in `en.js` and give the new jokes `since` with the new number. Otherwise every link shared so far gets reshuffled.
 
 Run `node --test` afterwards. It renders every quip at the edges of its range and checks that links shared before still replay exactly.

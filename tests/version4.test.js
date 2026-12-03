@@ -71,6 +71,30 @@ test('no subject can fill more than two stat slots', () => {
   }
 });
 
+// Slide-readability rules from the version-4 review. Older jokes are exempt where noted.
+const pluralOf = (text) => (Array.isArray(text) ? text[1] : text);
+const isBareCount = (stat) => pluralOf(stat.label) === 'times';
+
+test('number-first slides say who did what, since the lead is not shown', () => {
+  for (const stat of content.stats.filter((s) => (s.since ?? 1) >= 4 && isBareCount(s))) {
+    const short = pluralOf(stat.short);
+    assert.ok(short.startsWith('times ') || short.split(/\s+/).length >= 4, `${stat.id}: "${short}" is the whole headline`);
+  }
+});
+
+test('a joke that can show the number 1 has a singular summary line', () => {
+  for (const stat of content.stats.filter((s) => s.min <= 1 && s.format !== 'percent')) {
+    assert.ok(Array.isArray(stat.short), `${stat.id}: "1 ${stat.short}"`);
+  }
+});
+
+test('labels under the big number stay short enough for a phone', () => {
+  for (const stat of content.stats.filter((s) => (s.since ?? 1) >= 4)) {
+    const label = pluralOf(stat.label);
+    assert.ok(label.length <= 55, `${stat.id}: ${label.length} characters`);
+  }
+});
+
 // Slides never present a survey's figure next to a random number. Newer quips
 // keep real statistics in the research notes, not on the slide.
 test('quips added in version 4 do not quote survey figures', () => {

@@ -33,8 +33,14 @@
         <p class="join-lede" id="lobby-lede">Your year at the office, presented in one meeting that could have been an email.</p>
         <p class="join-tailored" id="lobby-tailored" hidden></p>
         <p class="join-meta" id="lobby-meta"></p>
-        <button class="btn btn-primary" id="join" type="button">Join and see my 2026</button>
-        <p class="skip-own" id="skip-own" hidden>Or skip theirs: <button class="link-button" id="skip-random" type="button">Surprise me</button> or <a href="custom/">Make it about me</a></p>
+        <div class="join-actions" id="join-actions">
+          <button class="btn btn-primary" id="join" type="button">Join and see my 2026</button>
+          <div class="own-actions">
+            <button class="btn btn-quiet" id="skip-random" type="button" hidden>Surprise me</button>
+            <a class="btn btn-quiet" id="make-own" href="custom/">Make it about me</a>
+          </div>
+        </div>
+        <p class="join-help" id="join-help">Join for a random year. Make it about me asks 9 quick questions first, so the jokes fit your job.</p>
         <p class="fineprint">Every number is randomly generated. The ranges come from real surveys. Your numbers don’t.</p>
       </div>
 

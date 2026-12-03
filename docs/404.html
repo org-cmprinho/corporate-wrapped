@@ -26,6 +26,7 @@
       overflow: hidden;
     }
     .not-found .slide { cursor: default; }
+    .not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     @media (max-width: 760px) {
       .not-found-stage { aspect-ratio: 4 / 5; }
     }
@@ -44,7 +45,10 @@
         </footer>
       </article>
     </div>
-    <a class="btn btn-primary" href="/">Get your own wrap</a>
+    <div class="not-found-actions">
+      <a class="btn btn-primary" href="/">Get your own wrap</a>
+      <a class="btn btn-quiet" href="/custom/">Make it about me</a>
+    </div>
   </main>
 </body>
 </html>

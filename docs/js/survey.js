@@ -9,6 +9,21 @@ import { linkHash, readLink } from './link.js';
 import { CONTENT_VERSION } from './content/index.js';
 
 const form = document.getElementById('survey');
+
+// "Back to the call" returns to the wrap you came from (yours or a colleague's)
+// rather than starting a new one, when you came from this site.
+document.getElementById('survey-back').addEventListener('click', (event) => {
+  let fromHere = false;
+  try {
+    fromHere = new URL(document.referrer).origin === location.origin;
+  } catch {
+    // No referrer: the plain link starts a fresh wrap.
+  }
+  if (fromHere && history.length > 1) {
+    event.preventDefault();
+    history.back();
+  }
+});
 const homeQuestion = document.getElementById('q-home');
 const MISSING = 'Mandatory, unfortunately.';
 
@@ -40,7 +55,7 @@ function validate() {
     fieldset.querySelectorAll('input').forEach((input) => input.setAttribute('aria-invalid', 'true'));
   }
   if (missing.length) {
-    missing[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    missing[0].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     missing[0].querySelector('input')?.focus({ preventScroll: true });
   }
   return missing.length === 0;
