@@ -36,19 +36,25 @@
   --conflict-red: #D93A2B;
   --spreadsheet-green: #22B566;
   --sticky-pink: #FF9DC4;
-  --paper: #FFFFFF;
+  /* Slides are grid paper: a neutral printer white (not cream) and navy ink. */
+  --paper: #F4F4F0;
+  --paper-ink: #17193B;
+  --grid-line: rgba(23, 25, 59, 0.07);
 
   --font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
   --gap: 12px;
+  --tiles-w: clamp(150px, 16vw, 220px); /* the participant column on wide screens */
 }
 
-/* Slide themes: background + ink. Contrast is checked by tests/content.test.js. */
-.theme-blue   { --bg: #2F3BFF; --ink: #FFFFFF; }
-.theme-yellow { --bg: #F4EF3E; --ink: #17193B; }
-.theme-red    { --bg: #D93A2B; --ink: #FFFFFF; }
-.theme-green  { --bg: #22B566; --ink: #17193B; }
-.theme-pink   { --bg: #FF9DC4; --ink: #17193B; }
-.theme-paper  { --bg: #FFFFFF; --ink: #17193B; }
+/* Slide colours. On paper slides they colour the sticky note, the highlighter and
+   the picture; the summary card is the one slide filled with its colour.
+   Contrast is checked by tests/content.test.js. --tilt turns each note a little. */
+.theme-blue   { --accent: #2F3BFF; --on-accent: #FFFFFF; --tilt: 1.4deg; }
+.theme-yellow { --accent: #F4EF3E; --on-accent: #17193B; --tilt: -1.2deg; }
+.theme-red    { --accent: #D93A2B; --on-accent: #FFFFFF; --tilt: 1deg; }
+.theme-green  { --accent: #22B566; --on-accent: #17193B; --tilt: -1.6deg; }
+.theme-pink   { --accent: #FF9DC4; --on-accent: #17193B; --tilt: 1.8deg; }
+.theme-paper  { --accent: #FFFFFF; --on-accent: #17193B; --tilt: -1deg; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -221,7 +227,7 @@ a { color: inherit; }
 
 .call-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(150px, 16vw, 220px);
+  grid-template-columns: minmax(0, 1fr) var(--tiles-w);
   gap: var(--gap);
   padding: 0 var(--gap);
   min-height: 0;
@@ -440,12 +446,21 @@ a { color: inherit; }
   flex-direction: column;
   justify-content: center;
   padding: 7cqh 6cqw 11cqh;
-  background: var(--bg);
+  --bg: var(--paper);
+  --ink: var(--paper-ink);
+  --tint: color-mix(in srgb, var(--accent) 50%, var(--paper));
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 4cqmin 4cqmin;
   color: var(--ink);
   overflow: hidden;
 }
+/* The summary card is filled with its colour: the one loud slide, and the one people share. */
+.slide.summary { --bg: var(--accent); --ink: var(--on-accent); background-image: none; }
 .slide :focus-visible { outline-color: var(--ink); }
-.theme-blue :focus-visible, .theme-red :focus-visible { outline-color: var(--highlighter); }
+.summary.theme-blue :focus-visible, .summary.theme-red :focus-visible { outline-color: var(--highlighter); }
 
 .slide :where(p, h2, ol, ul) { margin: 0; }
 
@@ -599,6 +614,11 @@ a { color: inherit; }
   padding: 10px var(--gap) 0;
   justify-items: center;
 }
+/* Where the tiles sit beside the card, leave their column out so the actions are
+   centred under the card, not under the whole window. */
+@media (min-width: 761px) and (min-height: 501px) {
+  .summary-actions { padding-right: calc(var(--gap) * 2 + var(--tiles-w)); }
+}
 .actions-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
 .actions-row .btn { min-height: 44px; }
 .swatches { display: flex; gap: 6px; }
@@ -616,7 +636,7 @@ a { color: inherit; }
 .swatch-red { background: var(--conflict-red); }
 .swatch-green { background: var(--spreadsheet-green); }
 .swatch-pink { background: var(--sticky-pink); }
-.swatch-paper { background: var(--paper); }
+.swatch-paper { background: #FFFFFF; }
 .name-input {
   width: min(260px, 60vw);
   min-height: 40px;
@@ -644,6 +664,7 @@ a { color: inherit; }
   --sheet-line: #D5DBD7;
   --bg: #FFFFFF;
   --ink: #1B2A20;
+  background-image: none;
   padding: 0;
   justify-content: flex-start;
 }
@@ -1054,7 +1075,14 @@ a { color: inherit; }
   .stat-main { container-type: inline-size; }
   .stat-main .big { font-size: min(calc(96cqw / (var(--chars, 4) * 0.46)), 42cqh); }
   .stat-main .big-short { font-size: min(calc(96cqw / (var(--chars, 4) * 0.46)), 58cqh); }
-  .stat-side { align-self: end; padding-bottom: 2cqh; }
+  /* The note and the picture of the number, together in the right column. */
+  .stat-side {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7cqmin;
+  }
   .stat-side .quip { margin-top: 0; }
 }
 @media (max-width: 760px) {
@@ -1126,13 +1154,8 @@ a { color: inherit; }
   .swatches { gap: 8px; }
   .swatch { width: 32px; height: 32px; }
 
-  /* Stacked stat slides: a hairline between the headline and the quip, so a quip
-     that starts with a number doesn't read as a second statistic. */
-  .stat-side {
-    margin-top: 3cqh;
-    padding-top: 2.5cqh;
-    border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-  }
+  /* Stacked stat slides: the quip's sticky note sets it apart from the headline. */
+  .stat-side { margin-top: 3.5cqh; }
   .stat-side .quip { margin-top: 0; }
 }
 
@@ -1161,9 +1184,177 @@ a { color: inherit; }
 @media (min-width: 761px) {
   .summary { gap: 1.8cqmin; padding-top: 6cqmin; }
   .summary-kicker { font-size: clamp(0.9rem, 3cqmin, 1.25rem); }
-  .summary-title { font-size: clamp(1.8rem, 11cqmin, 5.2rem); }
+  /* Wide cards fit long job titles on two lines instead of three, which keeps the
+     footer on a card in a laptop browser window (about 600 px tall). */
+  .summary-title { font-size: clamp(1.8rem, 11cqmin, 5.2rem); max-width: 28ch; }
   .summary-persona { font-size: clamp(1.1rem, 5cqmin, 2.2rem); }
   .summary-stats li { padding: 1.6cqmin 1.4cqw; font-size: clamp(0.8rem, 2.6cqmin, 1.1rem); }
   .summary-stats strong { font-size: clamp(1.6rem, 8cqmin, 3.6rem); }
   .summary-line { font-size: clamp(0.9rem, 3cqmin, 1.3rem); }
+}
+/* Laptop browser windows (about 600 px tall): the controls under the last slide
+   move closer together, as on phones, so the narrow cards keep their footer. */
+@media (min-width: 761px) and (min-height: 501px) and (max-height: 700px) {
+  .call.is-summary .toolbar { padding-top: 4px; }
+  .summary-actions { padding-top: 4px; gap: 6px; }
+}
+
+/* ── Paper slides: sticky notes, highlighter, pictures of the numbers ────── */
+
+/* The quip is a sticky note in the slide's colour, taped on at a slight angle. */
+.slide:not(.summary) .quip {
+  position: relative;
+  width: fit-content;
+  max-width: 26ch;
+  padding: 2.8cqmin 3cqmin 3.6cqmin;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 560;
+  rotate: var(--tilt, -1deg);
+  box-shadow: 0 0.2cqmin 0 rgba(23, 25, 59, 0.08), 0 1.6cqmin 2.4cqmin -1.6cqmin rgba(23, 25, 59, 0.45);
+}
+.slide:not(.summary) .quip::before {
+  content: '';
+  position: absolute;
+  top: -1.3cqmin;
+  left: 50%;
+  width: 10cqmin;
+  height: 2.6cqmin;
+  translate: -50% 0;
+  rotate: calc(var(--tilt, -1deg) * -2.5);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(23, 25, 59, 0.08);
+}
+
+/* Highlighter over the lower part of each line, so stacked lines stay apart. */
+.hl {
+  background-image: linear-gradient(transparent 38%, var(--tint) 38%, var(--tint) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+}
+
+/* Top 5: a highlighter bar as long as each phrase's share of the top count. */
+.ranking-bars { gap: 0.4cqh; } /* the bars' own padding spaces the rows */
+.ranking-bars li {
+  padding: 0.18em 0.35em;
+  margin: 0 -0.35em;
+  background-image: linear-gradient(90deg, var(--tint) calc(var(--share, 0) * 100%), transparent 0);
+}
+
+/* Title slides with a note (intro, persona, collaborator, work age, on repeat):
+   the note gets its own column on wide screens instead of trailing under the title. */
+@media (min-width: 761px) {
+  .slide-split {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-content: center;
+    column-gap: 5cqw;
+  }
+  .slide-split > :not(.quip, .slide-foot) { grid-column: 1; }
+  .slide-split > .quip { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin-top: 0; }
+}
+
+/* The picture of the number: squares on the grid paper, or a range line. */
+.figure-grid {
+  --cell: 2.6cqmin;
+  display: grid;
+  grid-template-columns: repeat(10, var(--cell));
+  gap: calc(var(--cell) * 0.3);
+}
+.figure-grid span {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.figure-grid .on { background: var(--ink); box-shadow: none; }
+.figure-blocks { --cell: 3.6cqmin; }
+
+.figure-range { width: min(100%, 58cqmin); }
+.range-track {
+  position: relative;
+  height: 2cqmin;
+  margin-top: 6.4cqmin;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.range-track::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--at) * 100%);
+  border-radius: inherit;
+  background: var(--ink);
+}
+.range-you {
+  position: absolute;
+  bottom: 100%;
+  left: clamp(3cqmin, calc(var(--at) * 100%), calc(100% - 3cqmin));
+  translate: -50% -1cqmin;
+  padding: 0.3cqmin 1.1cqmin;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 1px rgba(23, 25, 59, 0.18);
+  font-size: clamp(0.75rem, 2.6cqmin, 1.1rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.2cqmin;
+  font-size: clamp(0.75rem, 2.4cqmin, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+.figure-caption {
+  margin-top: 1.6cqmin;
+  font-size: clamp(1rem, 4.4cqmin, 2rem);
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+@media (max-width: 760px) {
+  .stat-side .figure { margin-top: 5cqh; }
+  .figure-grid { --cell: 2.6cqmin; }
+  .figure-blocks { --cell: 4cqmin; }
+  .figure-range { width: 100%; }
+}
+
+/* Top genres: each one on a strip of label-maker tape in the slide's colour. */
+.ranking-genres { gap: 2.4cqh; }
+.ranking-genres li span {
+  justify-self: start;
+  padding: 0.12em 0.45em 0.16em;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0.8cqmin 1.4cqmin -1cqmin rgba(23, 25, 59, 0.5);
+  rotate: calc(var(--tilt, -1deg) * 0.6);
+}
+.ranking-genres li:nth-child(2) span { rotate: calc(var(--tilt, -1deg) * -0.5); }
+
+/* Top percent: the crowd sits in the right-hand column on wide screens. */
+@media (min-width: 761px) {
+  .slide-split > .crowd { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+}
+.figure-crowd { --cell: 3.2cqmin; }
+.figure-crowd .you { background: var(--accent); box-shadow: inset 0 0 0 1px var(--ink); }
+@media (max-width: 760px) {
+  .crowd { margin-top: 3cqh; }
+}
+/* In the two-column layout the number fits the left column (3 of 5 parts, less the gap). */
+@media (min-width: 761px) {
+  .slide-split .big { font-size: min(calc(50cqw / (var(--chars, 4) * 0.46)), 40cqh); }
+}
+
+/* Short phone cards: the headline and the note come first, so the picture of the
+   number steps aside instead of pushing the note into the footer. */
+@media (max-width: 760px) {
+  @container (max-height: 560px) {
+    .stat-side .figure, .crowd { display: none; }
+    /* A wider note takes fewer lines. */
+    .slide:not(.summary) .quip { max-width: 40ch; }
+  }
 }

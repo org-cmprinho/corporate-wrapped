@@ -8,8 +8,10 @@ import { fmt, fmt1 } from './format.js';
 import { decodeProfile } from './profile.js';
 import { readLink, linkHash, COLOURS } from './link.js';
 import { ownCodes, rememberOwn } from './session.js';
+import { figureFor, oneIn } from './figure.js';
 
 const { notetakerStatuses } = content;
+const STAT_DEFS = new Map(content.stats.map((stat) => [stat.id, stat]));
 const THEMES = ['blue', 'yellow', 'red', 'green', 'pink'].slice(0, THEME_COUNT);
 const UTM = 'utm_source=corporate_wrapped&utm_medium=referral';
 // The summary slide's two ways to a new wrap.
@@ -294,16 +296,22 @@ function formatCount(format) {
 
 // The Wrapped-style slides: top 0.4%, top genres, top collaborator, work age, aura, on repeat.
 function formatSlide(format, theme, index, total) {
-  // The aura's colour swatches sit on paper so they never vanish into a matching background.
-  const slideTheme = format.kind === 'meeting-aura' ? 'paper' : theme;
-  const slide = (...children) => el('article', { class: `slide theme-${slideTheme} format-${format.kind}` }, ...children, footer(index, total));
+  // Slides with a note show it in a right-hand column on wide screens.
+  const split = ['top-percent', 'top-collaborator', 'work-age', 'on-repeat'].includes(format.kind) ? ' slide-split' : '';
+  const slide = (...children) => el('article', { class: `slide theme-${theme} format-${format.kind}${split}` }, ...children, footer(index, total));
   const big = (display) => el('p', { class: 'big', 'aria-hidden': 'true', style: `--chars:${display.length}` }, display);
   switch (format.kind) {
     case 'top-percent':
       return slide(
         el('p', { class: 'lead' }, format.lead),
         big(format.display),
-        el('p', { class: 'label' }, el('span', { class: 'visually-hidden' }, `${format.display} `), format.label),
+        el('p', { class: 'label' }, el('span', { class: 'visually-hidden' }, `${format.display} `), marked(format.label)),
+        // A crowd of 100 squares with you as the one in colour.
+        el('div', { class: 'crowd' },
+          el('div', { class: 'figure figure-grid figure-crowd', 'aria-hidden': 'true' },
+            Array.from({ length: 100 }, (_, i) => el('span', { class: i === 0 ? 'you' : null }))),
+          el('p', { class: 'figure-caption' }, `That's 1 in ${fmt(oneIn(format.percent))}.`),
+        ),
       );
     case 'top-genres':
       return slide(
@@ -313,14 +321,14 @@ function formatSlide(format, theme, index, total) {
     case 'top-collaborator':
       return slide(
         el('p', { class: 'lead' }, 'Your top collaborator'),
-        el('h2', { class: 'title title-xl' }, format.name),
+        el('h2', { class: 'title title-xl' }, marked(format.name)),
         el('p', { class: 'quip' }, format.text),
       );
     case 'work-age':
       return slide(
         el('p', { class: 'lead' }, 'Your work age'),
         big(String(format.age)),
-        el('p', { class: 'label' }, el('span', { class: 'visually-hidden' }, `${format.age} `), 'years old, professionally'),
+        el('p', { class: 'label' }, el('span', { class: 'visually-hidden' }, `${format.age} `), marked('years old, professionally')),
         el('p', { class: 'quip' }, format.quip),
       );
     case 'meeting-aura':
@@ -338,7 +346,7 @@ function formatSlide(format, theme, index, total) {
     case 'on-repeat':
       return slide(
         el('p', { class: 'lead' }, 'Your most-replayed meeting'),
-        el('h2', { class: 'title' }, `“${format.meeting}”`),
+        el('h2', { class: 'title' }, marked(`“${format.meeting}”`)),
         el('p', { class: 'quip' }, format.quip),
       );
     default:
@@ -358,8 +366,31 @@ const isBareCount = (stat) => stat.label === 'time' || stat.label === 'times';
 
 function statHeadline(stat) {
   const hidden = el('span', { class: 'visually-hidden' }, `${stat.display} `);
-  if (isBareCount(stat)) return [bigNumber(stat), el('p', { class: 'label' }, hidden, stat.short)];
-  return [el('p', { class: 'lead' }, stat.lead), bigNumber(stat), el('p', { class: 'label' }, hidden, stat.label)];
+  if (isBareCount(stat)) return [bigNumber(stat), el('p', { class: 'label' }, hidden, marked(stat.short))];
+  return [el('p', { class: 'lead' }, stat.lead), bigNumber(stat), el('p', { class: 'label' }, hidden, marked(stat.label))];
+}
+
+// A highlighter mark in the slide's colour.
+const marked = (text) => el('span', { class: 'hl' }, text);
+
+// A small picture of the number (see figure.js): one square per unit, a 10 by 10
+// grid for percentages, or a line from the joke's lowest to highest value.
+function numberFigure(stat) {
+  const def = STAT_DEFS.get(stat.id);
+  if (!def) return null;
+  const figure = figureFor(def, stat.value);
+  if (figure.kind === 'range') {
+    return el('div', { class: 'figure figure-range', style: `--at:${figure.position.toFixed(3)}` },
+      el('div', { class: 'range-track', 'aria-hidden': 'true' }, el('span', { class: 'range-you' }, 'You')),
+      el('p', { class: 'range-ends', 'aria-hidden': 'true' }, el('span', {}, fmt(figure.min)), el('span', {}, fmt(figure.max))),
+      el('p', { class: 'figure-caption' }, figure.caption),
+    );
+  }
+  const filled = figure.kind === 'waffle' ? figure.filled : figure.count;
+  const cells = figure.kind === 'waffle' ? 100 : Math.ceil(filled / 10) * 10;
+  return el('div', { class: `figure figure-grid figure-${figure.kind}`, 'aria-hidden': 'true' },
+    Array.from({ length: cells }, (_, i) => el('span', { class: i < filled ? 'on' : null })),
+  );
 }
 
 function bigNumber(stat) {
@@ -368,9 +399,9 @@ function bigNumber(stat) {
 }
 
 function introSlide(index, total) {
-  return el('article', { class: 'slide theme-paper' },
+  return el('article', { class: 'slide slide-split theme-yellow' },
     el('p', { class: 'lead' }, 'Welcome back,'),
-    el('h2', { class: 'title' }, state.wrap.jobTitle),
+    el('h2', { class: 'title' }, marked(state.wrap.jobTitle)),
     el('p', { class: 'quip' }, 'Here is your 2026, as nobody requested it. Please hold all questions until the end.'),
     footer(index, total),
   );
@@ -386,6 +417,7 @@ function statSlide(stat, theme, index, total) {
         el('p', { class: 'citation' },
           el('a', { href: stat.citation.href, target: '_blank', rel: 'noopener' }, stat.citation.label),
         ),
+      numberFigure(stat),
     ),
     footer(index, total),
   );
@@ -416,9 +448,11 @@ function sheetSlide(stat, index, total) {
 function phrasesSlide(theme, index, total) {
   return el('article', { class: `slide theme-${theme}` },
     el('h2', { class: 'title' }, 'Your top 5 phrases of 2026'),
-    el('ol', { class: 'ranking' },
+    // Each phrase gets a highlighter bar as long as its share of the top count.
+    el('ol', { class: 'ranking ranking-bars' },
       state.wrap.topPhrases.map((p) =>
-        el('li', {}, el('span', { class: 'phrase' }, `“${p.text}”`), el('span', { class: 'count' }, `${fmt(p.count)} times`)),
+        el('li', { style: `--share:${(p.count / state.wrap.topPhrases[0].count).toFixed(3)}` },
+          el('span', { class: 'phrase' }, `“${p.text}”`), el('span', { class: 'count' }, `${fmt(p.count)} times`)),
       ),
     ),
     footer(index, total),
@@ -427,9 +461,9 @@ function phrasesSlide(theme, index, total) {
 
 function personaSlide(theme, index, total) {
   const { persona } = state.wrap;
-  return el('article', { class: `slide theme-${theme}` },
+  return el('article', { class: `slide slide-split theme-${theme}` },
     el('p', { class: 'lead' }, 'Your 2026 work persona'),
-    el('h2', { class: 'title title-xl' }, persona.name),
+    el('h2', { class: 'title title-xl' }, marked(persona.name)),
     el('p', { class: 'quip' }, persona.description),
     footer(index, total),
   );

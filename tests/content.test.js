@@ -62,15 +62,36 @@ const contrast = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-test('slide themes in styles.css have at least 4.5:1 contrast', () => {
-  const css = DOCS + 'styles.css';
-  if (!existsSync(css)) return;
-  const text = readFileSync(css, 'utf8');
-  const themes = [...text.matchAll(/\.theme-(\w+)\s*\{[^}]*--bg:\s*(#[0-9a-fA-F]{6});[^}]*--ink:\s*(#[0-9a-fA-F]{6});/g)];
-  assert.ok(themes.length >= 5, 'expected at least 5 themes with --bg and --ink');
-  for (const [, name, bg, ink] of themes) {
-    const ratio = contrast(bg, ink);
+// color-mix(in srgb, a p%, b): a straight mix of the two colours' channels.
+const mix = (a, b, share) => '#' + [1, 3, 5]
+  .map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * share + parseInt(b.slice(i, i + 2), 16) * (1 - share)))
+  .map((c) => c.toString(16).padStart(2, '0')).join('');
+
+const cssText = () => readFileSync(DOCS + 'styles.css', 'utf8');
+const themesIn = (text) => [...text.matchAll(/\.theme-(\w+)\s*\{[^}]*--accent:\s*(#[0-9a-fA-F]{6});[^}]*--on-accent:\s*(#[0-9a-fA-F]{6});/g)];
+const rootColour = (text, name) => text.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
+
+test('each slide colour and its note text have at least 4.5:1 contrast', () => {
+  const themes = themesIn(cssText());
+  assert.ok(themes.length >= 5, 'expected at least 5 themes with --accent and --on-accent');
+  for (const [, name, accent, onAccent] of themes) {
+    const ratio = contrast(accent, onAccent);
     assert.ok(ratio >= 4.5, `theme ${name}: ${ratio.toFixed(2)}:1`);
+  }
+});
+
+test('ink on paper and on every highlighter tint has at least 4.5:1 contrast', () => {
+  const text = cssText();
+  const paper = rootColour(text, 'paper');
+  const ink = rootColour(text, 'paper-ink');
+  assert.ok(paper && ink, 'styles.css needs --paper and --paper-ink');
+  assert.ok(contrast(paper, ink) >= 4.5, `ink on paper: ${contrast(paper, ink).toFixed(2)}:1`);
+  const strength = Number(text.match(/--tint:\s*color-mix\(in srgb, var\(--accent\) (\d+)%, var\(--paper\)\)/)?.[1]);
+  assert.ok(strength > 0, 'styles.css needs --tint: color-mix(in srgb, var(--accent) N%, var(--paper))');
+  for (const [, name, accent] of themesIn(text)) {
+    const tint = mix(accent, paper, strength / 100);
+    const ratio = contrast(tint, ink);
+    assert.ok(ratio >= 4.5, `${name} highlighter: ${ratio.toFixed(2)}:1`);
   }
 });
 
