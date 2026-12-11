@@ -1358,3 +1358,21 @@ a { color: inherit; }
     .slide:not(.summary) .quip { max-width: 40ch; }
   }
 }
+
+/* Small phones: when the summary card can't fit everything above its buttons,
+   app.js adds .is-tall. The card then grows to fit its content and the page scrolls
+   down to the buttons, so a screenshot of the card shows all of it. The card no
+   longer has a set height, so its spacing is fixed here (the short-card values). */
+@media (max-width: 760px) {
+  .call.is-summary.is-tall { height: auto; min-height: 100dvh; overflow: visible; grid-template-rows: 1fr auto auto; }
+  .call.is-summary.is-tall .call-body { grid-template-rows: 1fr; }
+  /* The card is at least as tall as the room above the buttons, as when it fits. */
+  .call.is-summary.is-tall .stage { place-items: stretch; container-type: inline-size; }
+  .call.is-summary.is-tall .screen { display: grid; height: auto; container-type: inline-size; }
+  .call.is-summary.is-tall .summary { position: relative; inset: auto; overflow: visible; padding-top: 16px; padding-bottom: 12px; gap: 4px; }
+  .call.is-summary.is-tall .summary-title { font-size: 1.5rem; }
+  .call.is-summary.is-tall .summary .slide-foot { padding-top: 5px; font-size: 0.7rem; }
+
+  /* The name field moves to its own line rather than shrinking below its placeholder. */
+  .actions-personalise .name-input { flex: 1 1 112px; }
+}

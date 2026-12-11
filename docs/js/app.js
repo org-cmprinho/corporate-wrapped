@@ -550,8 +550,9 @@ function renderSummaryActions(defaultTheme) {
       if (kicker) kicker.textContent = cardKicker(event.target.value);
       nameHint(event.target.value);
     },
-    // The hint is for while you type; afterwards the card needs the room.
-    onblur: () => nameHint(''),
+    // The hint is for while you type; afterwards the card needs the room. A long
+    // name can also take the title onto another line.
+    onblur: () => { nameHint(''); fitSummary(); },
   });
   const share = (label, kind) => el('button', { class: `btn ${kind}`, type: 'button', onclick: () => shareWrap(status) }, label);
   const surprise = (kind) => el('button', { class: `btn ${kind}`, type: 'button', onclick: newRandomWrap }, NEXT_WRAP_LABELS.random);
@@ -569,6 +570,24 @@ function renderSummaryActions(defaultTheme) {
     status,
   );
 }
+
+// Small phones: when the summary card can't show everything above its buttons, it
+// grows to fit (.is-tall in styles.css) and the page scrolls down to the buttons,
+// so a screenshot of the card shows all of it. Phones where it fits are unchanged.
+function fitSummary({ keepTall = false } = {}) {
+  if (!keepTall) ui.call.classList.remove('is-tall');
+  const card = ui.screen.querySelector('.summary');
+  if (card && card.scrollHeight > card.clientHeight + 1) ui.call.classList.add('is-tall');
+}
+// A phone browser's toolbar sliding away while you scroll changes only the height:
+// then the card may grow, but it never shrinks back under your thumb. Turning the
+// phone changes the width and fits it afresh.
+let fitWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  fitSummary({ keepTall: window.innerWidth === fitWidth && ui.call.classList.contains('is-summary') });
+  fitWidth = window.innerWidth;
+});
+document.fonts?.ready.then(() => fitSummary());
 
 function show(index, { focus = false } = {}) {
   const total = state.slides.length;
@@ -589,6 +608,7 @@ function show(index, { focus = false } = {}) {
   // The summary's actions live below the card, so screenshots of the card stay clean.
   ui.summaryActions.hidden = !isSummary;
   if (isSummary) renderSummaryActions(slide.theme);
+  fitSummary();
 
   const botStatus = ui.tiles.querySelector('[data-status="bot"]');
   if (botStatus) {
