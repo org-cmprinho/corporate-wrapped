@@ -1376,3 +1376,22 @@ a { color: inherit; }
   /* The name field moves to its own line rather than shrinking below its placeholder. */
   .actions-personalise .name-input { flex: 1 1 112px; }
 }
+
+/* Short laptop windows: on the last slide the tiles and the meeting bar step aside,
+   as on phones, so the card gets their room (no photos on screen, so no credits).
+   The card may also be wider than 16:9 (up to 21:9): its type is sized by its
+   height, so the extra width means fewer lines, not bigger letters. */
+@media (min-width: 761px) and (min-height: 501px) and (max-height: 600px) {
+  .call.is-summary .tiles,
+  .call.is-summary .call-bar { display: none; }
+  .call.is-summary { grid-template-rows: minmax(0, 1fr) auto auto; }
+  .call.is-summary .call-body { grid-template-columns: minmax(0, 1fr); padding-top: var(--gap); }
+  /* The status line ("Link copied.") sits beside the colours instead of below them. */
+  .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 12px; padding-right: var(--gap); }
+  .summary-actions > .actions-row:first-child { flex-basis: 100%; }
+  .share-status:empty { display: none; } /* keeps the colours centred */
+  .call.is-summary .screen { width: min(100cqw, 100cqh * 21 / 9); }
+  /* Slightly closer lines on the card and less space under the controls. */
+  .call.is-summary .summary { gap: 1.2cqmin; padding-top: 5cqmin; }
+  .call.is-summary .toolbar { padding-bottom: 8px; }
+}
